@@ -10,7 +10,6 @@
 
 | 路径 | 作用 |
 |---|---|
-| `src/tlw/cn/` | 合并版使用的首启解包安装器 `CnSetupActivity` 与缓存修复 `CacheRepair` 源码 |
 | `一键安装.bat` / `一键还原.bat` / `apply.sh` | 既有 root/模拟器安装与还原脚本 |
 | `manifest.json` | 既有汉化资源与主数据清单 |
 | `docs/` | 数据布局、资源统计、尚未翻译 UI 的定位报告 |
@@ -18,7 +17,7 @@
 | `tools/master/` | 主表解密 / 加密 / 回写工具 `lwmaster.py`（含旋转表处理）、设备单表推送与还原 `device_master.py`、测试 `test_lwmaster.py`；依赖 pycryptodome 或 cryptography |
 | `tools/research/` | 分析脚本存档，依赖原工作区的缓存/反编译输入，使用前需调整路径 |
 
-`src/tlw/cn` 是合并版安装器源码，需和 FPS 的宿主实现一起编译，入口在 [integrated](../integrated/README.md)。当前本地没有旧 `LwLocal-1.3.apk` 的 Java 源码，因此不把解包得到的 dex 当作源码提交；旧模块仍从 Release 获取。
+合并版安装器 `CnSetupActivity` 与缓存修复 `CacheRepair` 的源码只保留一份，在 [`integrated/src/tlw/cn`](../integrated/src/tlw/cn/)，与 FPS 宿主一起由 `integrated/build-cn.ps1` 编译。当前本地没有旧 `LwLocal-1.3.apk` 的 Java 源码，因此不把解包得到的 dex 当作源码提交；旧模块仍从 Release 获取。
 
 ## 使用既有汉化发布
 
@@ -35,4 +34,4 @@
 
 84 个 master 文件写入私有 `files/cache/`；345 个资源包写入外部 `UnityCache/Shared/<A>/<B>/__data`。当前合并版同时生成 `__info`，版本标记优先使用构建时注入的 `assets/tlw_cn.version`，避免数据包内旧 `version.txt` 造成误判。
 
-这里只保存数据规格与分析工具，未收录完整汉化数据、翻译生成流水线或官方缓存，不能仅凭仓库重新生成 v1.3 汉化数据包。源码副本与 `integrated/src/tlw/cn` 保持一致，修改时同步两处。
+这里只保存数据规格与分析工具，未收录完整汉化数据、翻译生成流水线或官方缓存，不能仅凭仓库重新生成 v1.3 汉化数据包。安装器源码见 `integrated/src/tlw/cn`（2026-12-10 起不再在此保留副本）。

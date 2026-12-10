@@ -38,3 +38,6 @@ __pycache__/
 .vscode/
 `n# machine-local tooling config (T0.3)
 tlw.local.json
+
+# Translation memory stays local (decision D2)
+/tm/

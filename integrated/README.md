@@ -56,7 +56,7 @@ $env:TLW_KEYSTORE_PASSWORD = '本地签名密码'
 
 升级时安装器按清单清理旧表/旧包：**主表只有大小仍等于当时写入值才删**（游戏重下的官方版本大小不同，保留），旧格式清单不删；对更早的 v1.3/ci1 装机用内置 `assets/tlw_cn_legacy.txt` 兜底（同样按大小校验）。资源包按 `installed.bundles` 清掉旧 key（v1.4→v1.5 首次升级曾清理 286 个；ci2 起 431 个资源包是 702 个 key 的子集，无需再清）。
 
-出包与实测记录见 [1.58.0 + v1.5 记录](docs/BUILD-1.58.0-v15.md)、[1.58.0 + v1.4 记录](docs/BUILD-1.58.0-v14.md)、[共存版 ci3 记录](docs/BUILD-1.58.0-coexist-ci3.md)。`src/tlw/cn` 与 `cn-patch/src/tlw/cn` 为相同安装器的源码副本；`src/tlw/fps` 包含合并版特有的缓存修复/还原入口。
+出包与实测记录见 [1.58.0 + v1.5 记录](docs/BUILD-1.58.0-v15.md)、[1.58.0 + v1.4 记录](docs/BUILD-1.58.0-v14.md)、[共存版 ci3 记录](docs/BUILD-1.58.0-coexist-ci3.md)。`src/tlw/cn` 是安装器源码的唯一一份；`src/tlw/fps` 包含合并版特有的缓存修复/还原入口。
 
 ## 已知限制（v1.5 自带）
 
