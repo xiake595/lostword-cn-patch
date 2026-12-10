@@ -2,7 +2,7 @@
 #
 # Content of the ONE apk:
 #   * FPS unlock overlay          (src\tlw\fps, ContentProvider boot)
-#   * CN localization data v1.5   (assets\lwlocal.zip -> unpacked on first run
+#   * CN localization data v1.5.2 (assets\lwlocal.zip -> unpacked on first run
 #                                  by tlw.cn.CnSetupActivity; baseline 1.58.0 / 7016)
 #   * 兜底：安装器旧表清理 / 版本校验，悬浮窗「还原官方缓存」与「缓存修复」
 #
@@ -30,7 +30,7 @@ param(
     [string]$OldActivity  = "com.google.firebase.MessagingUnityPlayerActivity",
     [string]$SetupActivity = "tlw.cn.CnSetupActivity",
     [string]$Authority    = "tlw.fps.cn",
-    [string]$CnVersion    = "v1.5-20261114+ci2",
+    [string]$CnVersion    = "v1.5.2-20261210",
     [string]$GameVersion  = "1.58.0",
     [string]$LegacyList   = "assets\tlw_cn_legacy.txt",
     # coexist / 共存版：等长改包名（resources.arsc 只做等长字节替换，不重编码）
@@ -139,6 +139,32 @@ foreach ($p in @($java, $javac, $androidJar, $r8, $ks,
 }
 if (-not (Test-Path $CnZip)) { throw "CN data zip not found: $CnZip" }
 if (-not (Test-Path $LegacyList)) { throw "legacy master list not found: $LegacyList" }
+$packJson = Py "..\cn-patch\tools\datapack.py" inspect $CnZip
+if ($LASTEXITCODE -ne 0) { throw "CN data zip validation failed" }
+$pack = $packJson | ConvertFrom-Json
+$aapt = Join-Path $bt "aapt2.exe"
+if ($pack.game) {
+    if ($PSBoundParameters.ContainsKey('GameVersion') -and $GameVersion -cne $pack.game.version) {
+        throw "-GameVersion does not match the CN pack target"
+    }
+    if ($PSBoundParameters.ContainsKey('CnVersion') -and $CnVersion -cne $pack.cn_version) {
+        throw "-CnVersion does not match the CN pack version"
+    }
+    $GameVersion = $pack.game.version
+    $CnVersion = "$($pack.cn_version)+$($pack.sha256.Substring(0, 16))"
+    foreach ($apkInput in @($BaseApk, $SplitApk)) {
+        $inputBadging = & $aapt dump badging $apkInput
+        if ($LASTEXITCODE -ne 0) { throw "Cannot read APK metadata: $apkInput" }
+        $packageLine = $inputBadging | Where-Object { $_ -like 'package: *' } | Select-Object -First 1
+        $expectedName = "name='$OldPkg'"
+        $expectedCode = "versionCode='$($pack.game.version_code)'"
+        $expectedVersion = "versionName='$GameVersion'"
+        if (!$packageLine -or !$packageLine.Contains($expectedName) -or !$packageLine.Contains($expectedCode) -or
+            ($apkInput -eq $BaseApk -and !$packageLine.Contains($expectedVersion))) {
+            throw "APK does not match CN pack target $OldPkg $GameVersion/$($pack.game.version_code): $apkInput"
+        }
+    }
+}
 if ($Pkg -ne "") {
     if ($Pkg.Length -ne $OldPkg.Length) {
         throw "-Pkg must be exactly $($OldPkg.Length) characters (byte-for-byte patch), got $($Pkg.Length)"
@@ -166,6 +192,10 @@ New-Item -ItemType Directory -Force -Path "build" | Out-Null
 # 不一致就拒绝解包（避免旧表写进新客户端 → 商店/主界面黑屏）。
 $gameFile = "build\tlw_cn.game"
 [System.IO.File]::WriteAllText((Join-Path $root $gameFile), $GameVersion + "`n",
+    (New-Object System.Text.UTF8Encoding($false)))
+$statsFile = "build\tlw_cn.stats"
+$statsText = "$($pack.entries) $($pack.installed_entries) $($pack.payload_bytes)`n"
+[System.IO.File]::WriteAllText((Join-Path $root $statsFile), $statsText,
     (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "      CN version: $CnVersion -> assets/tlw_cn.version"
 Write-Host "      game ver  : $GameVersion -> assets/tlw_cn.game"
@@ -245,6 +275,7 @@ $repackArgs = @($BaseApk, $SplitApk, $manifestForRepack,
                 "-asset-store", "assets/lwlocal.zip=$CnZip",
                 "-asset", "assets/tlw_cn.version=$verFile",
                 "-asset", "assets/tlw_cn.game=$gameFile",
+                "-asset", "assets/tlw_cn.stats=$statsFile",
                 "-asset", "assets/tlw_cn_legacy.txt=$LegacyList")
 if ($arscForRepack) { $repackArgs += @("-arsc", $arscForRepack) }
 Py "tools\repack.py" @repackArgs

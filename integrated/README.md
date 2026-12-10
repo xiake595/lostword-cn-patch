@@ -2,9 +2,11 @@
 
 一个重打包 APK 内含 FPS 悬浮窗与汉化数据。首启由 `tlw.cn.CnSetupActivity` 在游戏进程内解包汉化数据，然后进入游戏；以后按版本标记走快速启动。不需要 root、ADB 或 LSPatch 来运行成品。
 
-当前基线：国际服 **1.58.0 / 7016 / arm64-v8a / Android 7.0+**，汉化数据 **v1.5**（79 张主表 + 431 个资源包 + 271 个剧情包，743 MiB，2026-11-14）。默认保留官方包名、应用名及 `resources.arsc`；也可用 `-Pkg` 做**等长改名**，构建与官方客户端并存的版本（沿用 fps-unlock 作者共存版的包名 `jp.goodsmile.touhoulostwordglobal_andr0id`）。签名改变，同包名无法覆盖官方客户端。
+当前基线：国际服 **1.58.0 / 7016 / arm64-v8a / Android 7.0+**，汉化数据 **v1.5.2**（79 张主表 + 431 个资源包 + 271 个剧情包，743 MiB；v1.5.2 于 2026-12-10 把上游已更新的两张主表 `c04349322003664e4ed1d16a5ec17989`、`2075fff9609572132f5607c3bdde0277` 换回官方字节，修复「弹 311.2 MB 下载 + 登录黑屏 + 商店黑屏」，见 [FIX 记录](docs/FIX-c043-stale-master-20261210.md)）。默认保留官方包名、应用名及 `resources.arsc`；也可用 `-Pkg` 做**等长改名**，构建与官方客户端并存的版本（沿用 fps-unlock 作者共存版的包名 `jp.goodsmile.touhoulostwordglobal_andr0id`）。签名改变，同包名无法覆盖官方客户端。
 
 ## 构建
+
+适配新版游戏时先按[差异打包流程](../cn-patch/docs/DATAPACK-MIGRATION.md)准备数据包，再通过 `-CnZip` 接入构建。差异包带目标版本和构建号，合并脚本会自动核对 APK。
 
 按 [构建准备](../docs/BUILDING.md) 配置 JDK、Android SDK、Python、R8 与本地签名。另行准备：
 
@@ -12,7 +14,7 @@
 |---|---|
 | `apk/1580/base.apk` | 官方国际服 1.58.0 base（`adb pull` 或自行取得） |
 | `apk/1580/split_arm64.apk` | 同一版本 arm64 ABI split |
-| `assets/lwlocal.zip` | v1.5 汉化数据（691,904,867 B / 解包 778,825,092 B，**782 条目** = 431 资源包 + 271 剧情包 + 79 主表；sha256 `72219c05…87c5`），由 GitHub Release `tlw-payload-v1.5.zip`（690,573,614 B，sha256 `4164d936…013f`）重打包 |
+| `assets/lwlocal.zip` | v1.5.2 汉化数据（692,081,436 B / 解包 779,001,604 B，**782 条目** = 431 资源包 + 271 剧情包 + 79 主表），在 v1.5 基础上把 `c04349322003664e4ed1d16a5ec17989`、`2075fff9609572132f5607c3bdde0277` 换成官方字节（见 [FIX 记录](docs/FIX-c043-stale-master-20261210.md)） |
 | `assets/tlw_icon.png` | 仓库内必要悬浮球图标 |
 | `assets/tlw_cn_legacy.txt` | 仓库内旧版残留主表清单（`名字<TAB>旧版大小`，按大小校验后才删，不含 UnitMaster） |
 
@@ -33,7 +35,7 @@ $env:TLW_KEYSTORE_PASSWORD = '本地签名密码'
   -Out "out\TLW-global-1.58.0-cn-fps-coexist.apk"
 ```
 
-可指定 `-KeyAlias`、`-Out`、`-BaseApk`、`-SplitApk`、`-CnZip`、`-Icon`、`-Authority`、`-CnVersion`、`-GameVersion`。默认数据标记 `v1.5-20261114+ci2`，`-GameVersion 1.58.0` 会写入 `assets/tlw_cn.game` 供安装器做版本校验。
+可指定 `-KeyAlias`、`-Out`、`-BaseApk`、`-SplitApk`、`-CnZip`、`-Icon`、`-Authority`、`-CnVersion`、`-GameVersion`。默认数据标记 `v1.5.2-20261210`，`-GameVersion 1.58.0` 会写入 `assets/tlw_cn.game` 供安装器做版本校验。
 
 流水线：javac → D8 → 二进制 AXML 修改 → （可选）等长改包名/应用名 → 合并 base/split、dex、图标与数据 → zipalign → apksigner。数据包与签名密钥、原始 APK、生成产物均不进入 Git。
 

@@ -91,7 +91,7 @@ public class CnSetupActivity extends Activity {
     /** 游戏真正的启动 Activity（Unity + Firebase）。 */
     private static final String GAME_ACTIVITY = "com.google.firebase.MessagingUnityPlayerActivity";
 
-    /** build-cn.ps1 内置的汉化数据包（STORED，约 361 MB）。 */
+    /** build-cn.ps1 内置的汉化数据包（STORED）。 */
     private static final String ASSET_ZIP = "lwlocal.zip";
 
     private static final String ENTRY_VERSION = "lwlocal/version.txt";
@@ -106,7 +106,8 @@ public class CnSetupActivity extends Activity {
      * zip 条目总数 / 解压后总字节数（来自数据包统计，仅用于进度百分比与文案兜底）。
      *
      * <p>v1.5 数据包（汉化 v1.5 / 2026-11-14）：782 个条目 = 702 个 {@code __data}（431 资源包 + 271 剧情包）
-     * + 79 张主表 + {@code lwlocal/version.txt}，未压缩合计 778,825,092 B（约 743 MiB）。
+     * + 79 张主表 + {@code lwlocal/version.txt}，资源和主表合计 778,825,092 B。
+     * 这些值只用于兼容未带构建统计的旧包。
      * v1.5 不含 {@code __info}，由安装器按 {@code __data} 的真实 mtime 生成。
      * 这个数字只用于「进度条上限」和「条目被截断」的兜底判断，
      * 真正的完整性以解包结果（entries &gt; 0 且每个条目都写成功）为准。</p>
@@ -137,6 +138,7 @@ public class CnSetupActivity extends Activity {
 
     /** 构建时写入的「适配游戏版本」（build-cn.ps1 的 -GameVersion）。版本不符时拒绝解包，避免黑屏。 */
     private static final String ASSET_GAME = "tlw_cn.game";
+    private static final String ASSET_STATS = "tlw_cn.stats";
 
     /** 旧版安装器写过、v1.5 已不再包含的主表清单（每行 name&lt;TAB&gt;size，只删大小仍与旧版一致的文件）。 */
     private static final String ASSET_LEGACY = "tlw_cn_legacy.txt";
@@ -200,6 +202,10 @@ public class CnSetupActivity extends Activity {
     private boolean retryLaunchOnly;
     /** 构建时写入的适配游戏版本（assets/tlw_cn.game），可能为 null（旧包没带）。 */
     private String probeGame;
+    private int expectedEntries = EXPECTED_ENTRIES;
+    private int expectedInstalledEntries;
+    private long expectedBytes = EXPECTED_BYTES;
+    private boolean invalidPackStats;
     /** 旧版安装器写过、本版数据包已不再包含的主表文件名 → 旧版文件大小（只删大小仍一致的文件）。 */
     private Map<String, Long> legacySizes;
     private volatile File diagLogFile;
@@ -261,6 +267,12 @@ public class CnSetupActivity extends Activity {
             } else {
                 launchGame();
             }
+            return;
+        }
+
+        if (invalidPackStats && !skipExtract) {
+            buildUi();
+            showFailureUi("内置汉化数据包的构建统计无效，请重新构建。");
             return;
         }
 
@@ -403,9 +415,31 @@ public class CnSetupActivity extends Activity {
             probeVersion = releaseVersion;
         }
         probeGame = readAssetText(ASSET_GAME, 64);
+        readPackStats();
         legacySizes = readLegacyList();
         diag("probeAsset: zipPresent=" + zipPresent + " version=" + probeVersion
                 + " game=" + probeGame + " legacy=" + (legacySizes == null ? 0 : legacySizes.size()));
+    }
+
+    private void readPackStats() {
+        final String stats = readAssetText(ASSET_STATS, 128);
+        if (stats == null) return; // Existing APKs have no build-time statistics.
+        final String[] fields = stats.split(" ");
+        try {
+            if (fields.length != 3) throw new IllegalArgumentException("Expected three statistics");
+            final int readCount = Integer.parseInt(fields[0]);
+            final int installedCount = Integer.parseInt(fields[1]);
+            final long byteCount = Long.parseLong(fields[2]);
+            if (installedCount <= 0 || readCount < installedCount || byteCount <= 0) {
+                throw new IllegalArgumentException("Invalid CN pack counts");
+            }
+            expectedEntries = readCount;
+            expectedInstalledEntries = installedCount;
+            expectedBytes = byteCount;
+        } catch (IllegalArgumentException e) {
+            invalidPackStats = true;
+            Log.w(TAG, "Invalid assets/" + ASSET_STATS, e);
+        }
     }
 
     /**
@@ -794,12 +828,13 @@ public class CnSetupActivity extends Activity {
             if (entries <= 0) {
                 throw new IOException("lwlocal.zip 中没有可安装的条目（资源包损坏？）");
             }
-            // 完整性检查：v1.5 数据包固定 782 个条目（431 资源包 + 271 剧情包 + 79 主表 + version.txt）。
-            // 若 APK 重打包时 asset 被截断，ZipInputStream 读到条目边界会「正常」结束，必须靠条目数识别，
-            // 否则会写入不完整的汉化数据 + marker，导致游戏缺资源去联网下载。
-            if (seen < EXPECTED_ENTRIES) {
-                throw new IOException("内置汉化数据包不完整：只读到 " + seen + " / " + EXPECTED_ENTRIES
-                        + " 个文件（APK 内 assets/lwlocal.zip 可能被截断）。");
+            // 校验构建时的条目数、实际落盘数和字节数，避免给不完整安装写入标记。
+            final boolean incomplete = expectedInstalledEntries > 0
+                    ? seen != expectedEntries || entries != expectedInstalledEntries || bytes != expectedBytes
+                    : seen < expectedEntries;
+            if (incomplete) {
+                throw new IOException("内置汉化数据包与构建统计不符：读取 " + seen + " / " + expectedEntries
+                        + " 项，安装 " + entries + " 项，写入 " + bytes + " 字节。");
             }
             // 版本标记优先级：构建时写入的发布版本(assets/tlw_cn.version) > zip 内 version.txt。
             // v1.3 数据包内部的 lwlocal/version.txt 是作者遗留的 v1.1-20261108，不能拿来做
@@ -1236,7 +1271,7 @@ public class CnSetupActivity extends Activity {
         addRow(titleView, LinearLayout.LayoutParams.WRAP_CONTENT, 0);
 
         statusView = new TextView(this);
-        statusView.setText("首次启动正在安装汉化资源（约 743 MB），请勿退出…");
+        statusView.setText("正在安装汉化资源（约 " + formatSize(expectedBytes) + "），请勿退出…");
         statusView.setTextColor(COLOR_SUB);
         statusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.0f);
         statusView.setGravity(Gravity.CENTER);
@@ -1244,7 +1279,7 @@ public class CnSetupActivity extends Activity {
         addRow(statusView, LinearLayout.LayoutParams.WRAP_CONTENT, dp(16));
 
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        progressBar.setMax(EXPECTED_ENTRIES);
+        progressBar.setMax(expectedEntries);
         progressBar.setProgress(0);
         if (Build.VERSION.SDK_INT >= 21) {
             try {
@@ -1264,7 +1299,7 @@ public class CnSetupActivity extends Activity {
         addRow(percentView, LinearLayout.LayoutParams.WRAP_CONTENT, dp(8));
 
         detailView = new TextView(this);
-        detailView.setText("文件 0 / " + EXPECTED_ENTRIES + " · 0.0 MB / 约 " + (EXPECTED_BYTES >> 20) + " MB");
+        detailView.setText("文件 0 / " + expectedEntries + " · 0.0 MB / 约 " + (expectedBytes >> 20) + " MB");
         detailView.setTextColor(COLOR_SUB);
         detailView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.0f);
         detailView.setGravity(Gravity.CENTER);
@@ -1338,11 +1373,11 @@ public class CnSetupActivity extends Activity {
         }
         doneUiShown = false;
         hideError();
-        progressBar.setMax(EXPECTED_ENTRIES);
+        progressBar.setMax(expectedEntries);
         progressBar.setProgress(0);
         percentView.setText("0%");
-        detailView.setText("文件 0 / " + EXPECTED_ENTRIES + " · 0.0 MB / 约 " + (EXPECTED_BYTES >> 20) + " MB");
-        statusView.setText("首次启动正在安装汉化资源（约 743 MB），请勿退出…");
+        detailView.setText("文件 0 / " + expectedEntries + " · 0.0 MB / 约 " + formatSize(expectedBytes));
+        statusView.setText("正在安装汉化资源（约 " + formatSize(expectedBytes) + "），请勿退出…");
         hintView.setText("首次安装约需 1~3 分钟，完成后会自动进入游戏。\n安装过程中请勿退出应用。");
         synchronized (SESSION_LOCK) {
             sFailed = false;
@@ -1439,23 +1474,23 @@ public class CnSetupActivity extends Activity {
         if (root == null) {
             return;
         }
-        final long bytes = Math.min(sByteCount, EXPECTED_BYTES);
+        final long bytes = Math.min(sByteCount, expectedBytes);
         final int entries = sEntryCount;
         final int barValue;
         final int pct;
-        if (EXPECTED_BYTES > 0) {
-            pct = (int) Math.min(99L, bytes * 100L / EXPECTED_BYTES);
-            barValue = (int) Math.min((long) EXPECTED_ENTRIES,
-                    bytes * (long) EXPECTED_ENTRIES / EXPECTED_BYTES);
+        if (expectedBytes > 0) {
+            pct = (int) Math.min(99L, bytes * 100L / expectedBytes);
+            barValue = (int) Math.min((long) expectedEntries,
+                    bytes * (long) expectedEntries / expectedBytes);
         } else {
-            pct = Math.min(99, entries * 100 / EXPECTED_ENTRIES);
+            pct = Math.min(99, entries * 100 / expectedEntries);
             barValue = entries;
         }
-        progressBar.setMax(EXPECTED_ENTRIES);
+        progressBar.setMax(expectedEntries);
         progressBar.setProgress(barValue);
         percentView.setText(pct + "%");
         detailView.setText(String.format(Locale.US, "文件 %d / %d · %s / 约 %s",
-                entries, EXPECTED_ENTRIES, formatSize(bytes), formatSize(EXPECTED_BYTES)));
+                entries, expectedEntries, formatSize(bytes), formatSize(expectedBytes)));
     }
 
     /** 解包成功（且非 no_autolaunch 时会立即拉起游戏）。 */
@@ -1530,7 +1565,7 @@ public class CnSetupActivity extends Activity {
             skipButton.setVisibility(View.VISIBLE);
         }
         detailView.setText(String.format(Locale.US, "已写入 %d / %d 个文件（%s）",
-                sEntryCount, EXPECTED_ENTRIES, formatSize(sByteCount)));
+                sEntryCount, expectedEntries, formatSize(sByteCount)));
         hintView.setText("可以清理存储空间/确认存储可用后点「重试」。\n重新安装会覆盖已写入的文件，可安全重跑。");
         diag("failure UI: " + message);
     }

@@ -1,45 +1,16 @@
-﻿# 换数据包 / 换版本时的检查清单
+# 换数据包 / 换版本时的检查清单
 
-> 打包一般由 AI 执行，不用人手动记数字。这份清单是给「AI 接手时」看的，
-> 也是你自己复核用的。**核心只有一条：`EXPECTED_ENTRIES` / `EXPECTED_BYTES` 必须跟新数据包对上。**
+从旧版迁移汉化时先走[差异打包流程](../../cn-patch/docs/DATAPACK-MIGRATION.md)。下面的 1.58.0 / v1.4 命令是历史示例，出包须替换为当前实际输入。
 
----
+## 一、检查 `lwlocal.zip`
 
-## 一、每次换 `lwlocal.zip` 必做的三件事
-
-### 1. 算新的两个常量
+构建脚本会检查 ZIP 布局，并将读取条目数、安装条目数和落盘字节数写入 `assets/tlw_cn.stats`。可在构建前独立预检：
 
 ```powershell
-python -c "import zipfile; z=zipfile.ZipFile('assets\lwlocal-vX.Y.zip'); n=[i for i in z.infolist() if not i.filename.endswith('/')]; print('entries=',len(n)); print('bytes=',sum(i.file_size for i in n))"
+python ..\cn-patch\tools\datapack.py inspect assets\lwlocal.zip
 ```
 
-口径：**所有非目录条目全算**（包括 `lwlocal/version.txt`）。
-当前 ci2 的值：`761` / `438036025`（对应 v1.4）。
-
-### 2. 改源码
-
-`src\tlw\cn\CnSetupActivity.java` 第 111-112 行附近：
-
-```java
-private static final int EXPECTED_ENTRIES = 761;
-private static final long EXPECTED_BYTES = 438036025L;
-```
-
-### 3. 检查数据包结构有没有变
-
-```powershell
-python -c "import zipfile,collections; z=zipfile.ZipFile('assets\lwlocal-vX.Y.zip'); n=z.namelist(); print(collections.Counter(x.split('/')[0] for x in n)); print('master',len([x for x in n if x.startswith('lwlocal/master/')])); print('bundles',len([x for x in n if x.startswith('lwlocal/bundles/')]))"
-```
-
-要确认：
-
-| 检查项 | v1.4 的值 | 变了会怎样 |
-|---|---|---|
-| 顶层只有 `lwlocal/` | ✅ | 出现别的目录 → 会被 `ignore unexpected entry` 跳过，不报错但少装 |
-| `master/` 下是平铺文件 | ✅ 70 个 | 出现子目录 → `isSafeSegment` 会跳过 |
-| `bundles/` 是 `<A>/<B>/__data` 三层 | ✅ 345 组 | 层数变了 → 全部被当 malformed 跳过 |
-| 有没有自带 `__info` | ✅ 345 个（会跳过不落盘） | 没有也能跑，安装器自己生成 |
-| `lwlocal/version.txt` 存在 | ✅ `v1.4-20261110b` | 不存在会走 `probeVersion` 兜底 |
+条目数包含版本文件及旧包自带的 `__info`。安装数忽略会被重新生成的 `__info`，落盘字节不含版本文件。差异包按 ZIP 注释标明目标版本，并在出包时校验 APK。旧包使用构建参数 `-GameVersion` 和 `-CnVersion`。
 
 ## 二、换游戏版本（base.apk / split）必做的
 
@@ -48,7 +19,7 @@ python -c "import zipfile,collections; z=zipfile.ZipFile('assets\lwlocal-vX.Y.zi
    ```powershell
    & "D:\...\aapt2.exe" dump badging apk\<ver>\base.apk | Select-String "launchable-activity"
    ```
-   不是 `com.google.firebase.MessagingUnityPlayerActivity` 就传 `-OldActivity`
+   如果入口类名变了，更新 `-OldActivity` 和 `CnSetupActivity.GAME_ACTIVITY`，并同步两处安装器源码。
 3. **确认 `targetFrameRate` 偏移还有效**：
    ```powershell
    python tools\check_offset.py apk\<ver>\split_arm64.apk
@@ -96,16 +67,16 @@ TlwCn : game activity started: …
 TlwFps: attach base=0x… views=… tfr=0x… writable=true via 内置/缓存/扫描 <ver>
 ```
 
-- `seen` 应该 **≥ EXPECTED_ENTRIES**
-- `version` 应该等于 `-CnVersion` 传的值
+- `seen`、`entries`、`bytes` 应分别等于 APK 内 `assets/tlw_cn.stats` 的三项
+- `version` 应等于 APK 内 `assets/tlw_cn.version`。差异包的安装标记会带数据包 SHA-256 前缀
 - `via` 最好是 `内置 <ver>` 或 `缓存 <ver>`；如果是 `扫描` 说明 `KNOWN_VER` 没加，如果是 `回退` 说明偏移失效
 
 ## 六、踩过的坑（别再踩）
 
 | 坑 | 现象 | 解法 |
 |---|---|---|
-| 忘了改 `EXPECTED_ENTRIES` | 安装器抛「数据包不完整」 | 按第一节算 |
-| `EXPECTED_ENTRIES` 改小了 | 进度条超过 100% | 同上 |
+| ZIP 路径或条目不符合格式 | 构建校验失败 | 用 `datapack.py inspect` 检查异常条目后重新打包 |
+| APK 版本与差异包目标不匹配 | 构建校验失败 | 核对基线快照和原始 APK 的版本及构建号 |
 | 数据包 master 数量变少但没清旧表 | **商店/任务面板黑屏**（NullReferenceException） | ci2 起有 `pruneStale` 自动清；更早版本要手动删 |
 | PS 5.1 下跑 `build-cn.ps1` 原件 | `NameError: name 'wb' is not defined` | 用 `build-local.ps1` 包装（它会替换那一行） |
 | 本机没有标准 SDK 根 | `Android SDK not found` | `build-local.ps1` 会用 `..\lwmod-adapt\sdk` 拼临时根 |
