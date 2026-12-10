@@ -20,7 +20,9 @@ param(
     [switch]$SkipNetOff
 )
 $ErrorActionPreference = 'Stop'
-$adb = 'D:\Android\SDK\platform-tools\adb.exe'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
+. (Join-Path $repoRoot 'tools\tlw-local.ps1')
+$adb = Get-TlwAdb
 $emulator = 'D:\Android\SDK\emulator\emulator.exe'
 $devDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $emulatorLog = Join-Path $devDir 'emulator.log'

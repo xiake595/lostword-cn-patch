@@ -33,9 +33,13 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PKG = "jp.goodsmile.touhoulostwordglobal_android"
-DEFAULT_SERIAL = "emulator-5556"
-PRODUCTION_SERIALS = {"emulator-5554", "127.0.0.1:5554"}
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "..", "tools"))
+
+from tlwconfig import config  # noqa: E402  (repo/tools/tlwconfig.py)
+
+PKG = config.package("official")
+DEFAULT_SERIAL = config.serial("default")
+PRODUCTION_SERIALS = set(config.get("devices.production") or [])
 
 # Android/data roots, most reliable first. /sdcard is a symlink that can be missing right
 # after an emulator boot, and on LDPlayer its FUSE view makes `find` not descend.
@@ -53,14 +57,14 @@ TMP_DIR = "/data/local/tmp"
 # ---------------------------------------------------------------- adb helpers
 
 def _adb_bin():
-    for cand in (
-        os.environ.get("ADB"),
-        r"C:\leidian\LDPlayer14\adb.exe",
-        shutil.which("adb"),
-    ):
+    try:
+        return config.adb()
+    except SystemExit:
+        pass
+    for cand in (os.environ.get("ADB"), shutil.which("adb")):
         if cand and os.path.exists(cand):
             return cand
-    raise SystemExit("找不到 adb。请设置环境变量 ADB 指向 adb.exe")
+    raise SystemExit("找不到 adb。请在 tlw.local.json 或环境变量 ADB 中指定 adb")
 
 
 ADB = None

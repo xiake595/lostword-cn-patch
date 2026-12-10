@@ -36,3 +36,5 @@ __pycache__/
 *.local.ps1
 .idea/
 .vscode/
+`n# machine-local tooling config (T0.3)
+tlw.local.json

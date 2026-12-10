@@ -25,7 +25,9 @@ param(
     [string]$Tag = ('run-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 $ErrorActionPreference = 'Stop'
-$adb = 'D:\Android\SDK\platform-tools\adb.exe'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
+. (Join-Path $repoRoot 'tools\tlw-local.ps1')
+$adb = Get-TlwAdb
 $devDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $evDir = Join-Path $devDir 'evidence'
 $netOffSh = Join-Path $devDir 'net-off.sh'

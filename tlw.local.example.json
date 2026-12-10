@@ -1,0 +1,24 @@
+{
+  "adb": "",
+  "devices": {
+    "default": "emulator-5554",
+    "production": ["400E38046Z00000"],
+    "test": ["dd3e0d04"]
+  },
+  "packages": {
+    "official": "jp.goodsmile.touhoulostwordglobal_android",
+    "coexist": "jp.goodsmile.touhoulostwordglobal_andr0id",
+    "cn_client": "com.gg.lostword.bilibili"
+  },
+  "baseline": "work/baseline-1.58.0",
+  "toolchain": {
+    "sdk": "",
+    "jdk": "",
+    "r8": "integrated/r8.jar"
+  },
+  "cdn": {
+    "base": "https://d26fa2doss23za.cloudfront.net/assetbundle/android/20261102_131215/2UBPvrn5",
+    "version": "20261102_131215",
+    "key": "2UBPvrn5"
+  }
+}

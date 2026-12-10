@@ -18,7 +18,9 @@ param(
     [switch]$ForceStop
 )
 $ErrorActionPreference = 'Stop'
-$adb = 'D:\Android\SDK\platform-tools\adb.exe'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
+. (Join-Path $repoRoot 'tools\tlw-local.ps1')
+$adb = Get-TlwAdb
 $devDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $evDir = Join-Path $devDir 'evidence'
 $outDir = Join-Path $evDir "pull-$Tag"

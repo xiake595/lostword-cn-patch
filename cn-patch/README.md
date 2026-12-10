@@ -15,6 +15,7 @@
 | `manifest.json` | 既有汉化资源与主数据清单 |
 | `docs/` | 数据布局、资源统计、尚未翻译 UI 的定位报告 |
 | `tools/unityfs/` | UnityFS 解包与文本报告工具 |
+| `tools/master/` | 主表解密 / 加密 / 回写工具 `lwmaster.py`（含旋转表处理）、设备单表推送与还原 `device_master.py`、测试 `test_lwmaster.py`；依赖 pycryptodome 或 cryptography |
 | `tools/research/` | 分析脚本存档，依赖原工作区的缓存/反编译输入，使用前需调整路径 |
 
 `src/tlw/cn` 是合并版安装器源码，需和 FPS 的宿主实现一起编译，入口在 [integrated](../integrated/README.md)。当前本地没有旧 `LwLocal-1.3.apk` 的 Java 源码，因此不把解包得到的 dex 当作源码提交；旧模块仍从 Release 获取。

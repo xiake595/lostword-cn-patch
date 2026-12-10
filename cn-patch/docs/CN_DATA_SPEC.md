@@ -1,5 +1,13 @@
 # CN 汉化数据安装规范（LwLocal v1.3 / 内置安装器必须遵守）
 
+> **历史文档（2026-11-09，LwLocal v1.3）**：现行数据包是 v1.5.x（79 主表 + 702 资源包），
+> 安装器、版本守卫、主表裁剪都以 `integrated/src/tlw/cn/CnSetupActivity.java` 和
+> `cn-patch/docs/DATAPACK-MIGRATION.md` 为准。保留本文是为了解释 v1.3 的原始语义。
+>
+> **重要更正（2026-11-10 实测）**：本文第 14 行曾写“不要写 `__info`”。现行安装器**必须写**
+> `__info`，格式为 `-1\n<epoch 秒>\n1\n__data`，且 epoch 必须等于新 `__data` 的 mtime；
+> 不写或写错会让 Unity 判定缓存失效并重新下载覆盖汉化。
+
 > 版本：2026-11-09（cn-analyst / task-1）
 > 适用：`xiake595/lostword-cn-patch` v1.3 数据包 `lwlocal.zip`（445,336,186 B，SHA-256 `a96657bfecd65a4eb1f84ea2055b927956c4ac8c29bcd66650217a1307030792`）
 > 目标：把汉化数据内置进重打包 APK（`jp.goodsmile.touhoulostwordglobal_android` 1.57.0 / 6728），首次启动时解包落盘，让游戏读到汉化资源。
