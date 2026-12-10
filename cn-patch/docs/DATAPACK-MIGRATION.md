@@ -6,6 +6,12 @@
 
 从对应版本的官方客户端或已保存的快照提取原始 `files/cache/` 和 `files/UnityCache/Shared/`。应在应用补丁前保存，两个版本分别使用干净的环境。要判断的剧情章节和按需下载资源也要纳入快照。用客户端 APK 确认 `versionName` 和 `versionCode`，并按实际采集版本替换下面的示例值。
 
+**已冻结的基线**：1.58.0（7016）的干净官方快照已保存在
+[`cn-patch/baselines/1.58.0/snapshot.json`](../baselines/1.58.0/snapshot.json)，
+共 5,997 个文件（1,129 主表 + 4,868 资源包）。从 1.58.0 升级时可直接把它当作
+`--old-snapshot`，不需要再采集旧版数据；采集来源与校验值见
+[`baselines/1.58.0/README.md`](../baselines/1.58.0/README.md)。
+
 从仓库根目录执行。以下本地文件都放在 Git 忽略的 `out/` 下。
 
 ```powershell
