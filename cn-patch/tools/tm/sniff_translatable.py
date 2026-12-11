@@ -36,6 +36,10 @@ import lwmaster  # noqa: E402
 
 SCHEMA = REPO / "cn-patch" / "schema" / "1.58.0"
 
+# F6：这些列即使 v1.5.2 里有中文也不能回写。值是游戏参数（数字/事件 ID/日期），
+# 写回会改动游戏逻辑；描述列（description）照常可译。
+NON_TEXT_COLUMNS = {("SettingMaster", "value")}
+
 DATE = re.compile(r"^\d{4}[-/]\d{1,2}[-/]\d{1,2}([ T]\d{2}:\d{2}(:\d{2})?)?$")
 FILE = re.compile(r"^[A-Za-z0-9_./\\-]+\.(png|jpe?g|json|prefab|asset|unity|bundle|mp3|ogg|wav|txt|bytes|otf|ttf|csv)$", re.I)
 PATHISH = re.compile(r"^[A-Za-z0-9_./\\-]+/[A-Za-z0-9_./\\-]+$")
@@ -155,6 +159,12 @@ def main() -> None:
             hits = 0
             if rows is not None:
                 hits = has_v152_cn(rows, cn_rows, c["index"])
+            if (table, c["name"]) in NON_TEXT_COLUMNS:
+                c["translatable"] = False
+                c["translatable_reason"] = "游戏参数（F6：值必须原样保留）"
+                off += 1
+                flags.append((table, c["name"], False, c["translatable_reason"]))
+                continue
             if not c.get("is_text"):
                 # F2：v1.5.2 证明这一列是可显示文本（例：CostumeMaster.name）
                 if hits > 0:

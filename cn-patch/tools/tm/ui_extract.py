@@ -32,6 +32,7 @@ import zipfile
 from collections import Counter
 from datetime import datetime
 from multiprocessing import Pool
+from pathlib import Path
 
 import UnityPy
 

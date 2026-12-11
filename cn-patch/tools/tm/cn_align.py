@@ -28,6 +28,9 @@ import lwmaster  # noqa: E402
 from tmlib import esc, prune_tsv, read_tsv  # noqa: E402
 
 KANA = re.compile(r"[\u3040-\u3096\u3099-\u309a\u309d-\u30fa\u30fd-\u30fe]")
+# F6: 国服层的值必须含汉字或假名才是译文；键名（APP_...）、"-" 占位、国服自己的英文写法
+# 都不是译文（写进游戏会抹掉国际服说明或显示键名）。
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 ROW_OK = 0.80
 TABLE_OK = 0.10
 
@@ -46,6 +49,19 @@ def row_same_rate(gl_items, cn_items, idxs) -> float | None:
         if a == b:
             same += 1
     return same / len(idxs)
+
+
+def cell_status(bad_row: bool, zh: str, en: str) -> str:
+    """F6: 只有含汉字/假名的值才算译文；键名、`-`、全角问号、数字是国服层的非译文。"""
+    if bad_row:
+        return "misaligned"
+    if zh == en:
+        return "untranslated"
+    if KANA.search(zh):
+        return "suspect"
+    if not CJK.search(zh):
+        return "cn_nontext"
+    return "translated"
 
 
 def main() -> None:
@@ -78,7 +94,7 @@ def main() -> None:
     produced: set[str] = set()
     mismatch_rows = []      # (table, rid, same_rate)
     v152_affected = []      # (table, rid, col, v152 value)
-    total = translated = suspect = untranslated = misaligned = missing_total = 0
+    total = translated = suspect = untranslated = misaligned = missing_total = cn_nontext = 0
     for info in cn_cat["AssetInfos"]:
         table = info["AssetPaths"][0].rsplit("/", 1)[1][:-6]
         schema_path = schema_dir / f"{table}.json"
@@ -127,7 +143,7 @@ def main() -> None:
             mismatch_rows.append((table, rid, round(rates[rid], 3), "low_rate"))
 
         lines = ["key\ten\tjp\tcn\tstatus\tsource\tnote"]
-        t_trans = t_sus = t_untrans = t_mis = 0
+        t_trans = t_sus = t_untrans = t_mis = t_nontext = 0
         for rid, gl_row in gl_rows.items():
             cn_row = cn_rows.get(rid)
             if cn_row is None:
@@ -142,17 +158,16 @@ def main() -> None:
                 if not isinstance(en, str) or not isinstance(zh, str) or not zh:
                     continue
                 key = f"master:{table}:{rid}:{idx}"
-                if bad_row:
-                    status = "misaligned"
+                status = cell_status(bad_row, zh, en)
+                if status == "misaligned":
                     t_mis += 1
-                elif zh == en:
-                    status = "untranslated"
+                elif status == "untranslated":
                     t_untrans += 1
-                elif KANA.search(zh):
-                    status = "suspect"
+                elif status == "suspect":
                     t_sus += 1
+                elif status == "cn_nontext":
+                    t_nontext += 1
                 else:
-                    status = "translated"
                     t_trans += 1
                 if status == "translated" and key in v152 and v152[key][0] != zh:
                     conflicts.append((key, en, zh, v152[key][0]))
@@ -171,10 +186,12 @@ def main() -> None:
         suspect += t_sus
         untranslated += t_untrans
         misaligned += t_mis
+        cn_nontext += t_nontext
         missing_total += len(missing_rows)
         stats.append({"table": table, "row_rate": round(table_rate, 3), "inherit": inherit_table,
                       "bad_rows": len(misaligned_rids), "total": len(lines) - 1,
-                      "translated": t_trans, "untranslated": t_untrans, "suspect": t_sus, "misaligned": t_mis})
+                      "translated": t_trans, "untranslated": t_untrans, "suspect": t_sus,
+                      "misaligned": t_mis, "cn_nontext": t_nontext})
 
     # 清单与报告
     pruned = prune_tsv(out, produced)  # F1：不再产出的表删掉，避免旧状态被 T2 读进去
@@ -195,17 +212,17 @@ def main() -> None:
            f"- 产出表数：{len(stats)}  跳过：{len(skipped)}  失败：{len(errors)}  清理旧文件：{len(pruned)}",
            f"- 判据：同 id 行的非文案列（数值/枚举/id）相同率 < {ROW_OK:.0%} 判跨服不一致；整表 < {TABLE_OK:.0%} 整表不继承。",
            "",
-           f"合计对齐行：{total}；translated {translated}；suspect {suspect}；untranslated {untranslated}；misaligned {misaligned}。",
+           f"合计对齐行：{total}；translated {translated}；suspect {suspect}；untranslated {untranslated}；misaligned {misaligned}；cn_nontext {cn_nontext}（国服非译文，F6）。",
            f"跨服不一致行（同 id 非文案列相同率 < 80%）：{len(mismatch_rows)}；CN 缺行（版本差，不继承）：{missing_total}；v1.5.2 落在不一致行上的已译格：{len(v152_affected)}。",
            "", "## 整表不继承", "",
            "| 表 | 行一致率 | 不一致行 |", "| --- | --- | --- |"]
     rep += [f"| {s['table']} | {s['row_rate']:.1%} | {s['bad_rows']} |"
             for s in sorted(stats, key=lambda s: s["row_rate"]) if not s["inherit"]]
     rep += ["", "## 全部分表", "",
-            "| 表 | 行一致率 | 继承 | 不一致行 | 已译 | 未译 | 可疑 | 跨服标 |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+            "| 表 | 行一致率 | 继承 | 不一致行 | 已译 | 未译 | 可疑 | 跨服标 | 国服非译文 |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     rep += [f"| {s['table']} | {s['row_rate']:.1%} | {'是' if s['inherit'] else '否'} | {s['bad_rows']} | "
-            f"{s['translated']} | {s['untranslated']} | {s['suspect']} | {s['misaligned']} |" for s in stats]
+            f"{s['translated']} | {s['untranslated']} | {s['suspect']} | {s['misaligned']} | {s['cn_nontext']} |" for s in stats]
     if skipped:
         rep += ["", "## 跳过", ""] + [f"- {s}" for s in skipped]
     if errors:
@@ -213,6 +230,7 @@ def main() -> None:
     Path(args.report).write_text("\n".join(rep) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"tables": len(stats), "rows": total, "translated": translated,
                       "suspect": suspect, "untranslated": untranslated, "misaligned": misaligned,
+                      "cn_nontext": cn_nontext,
                       "mismatch_rows": len(mismatch_rows), "v152_affected": len(v152_affected),
                       "conflicts": len(conflicts), "skipped": len(skipped), "errors": len(errors),
                       "pruned": len(pruned)},

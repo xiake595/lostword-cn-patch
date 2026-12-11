@@ -12,8 +12,8 @@
   "name": "value",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "v1.5.2 已发布中文（1 格）"
+  "translatable": false,
+  "translatable_reason": "游戏参数（F6：值必须原样保留）"
  },
  {
   "index": 2,

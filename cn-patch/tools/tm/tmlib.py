@@ -13,8 +13,9 @@ from __future__ import annotations
 
 HEADER = ["key", "en", "jp", "cn", "status", "source", "note"]
 
-_ESC = {"\\": "\\\\", "\t": "\\t", "\r": "\\r", "\n": "\\n"}
+_ESC = {"\\": "\\\\", "\t": "\\t", "\r": "\\r", "\n": "\\n", "\x1b": "\\x1b", "\x00": "\\x00"}
 _UNESC = {"\\\\": "\\", "\\t": "\t", "\\r": "\r", "\\n": "\n"}
+_UNESC4 = {"\\x1b": "\x1b", "\\x00": "\x00"}
 
 
 def esc(value) -> str:
@@ -33,6 +34,11 @@ def unesc(value: str) -> str:
     out = []
     i = 0
     while i < len(value):
+        four = value[i:i + 4]
+        if four in _UNESC4:  # story_extract escapes the \x1b control code (player name) this way
+            out.append(_UNESC4[four])
+            i += 4
+            continue
         two = value[i:i + 2]
         if two in _UNESC:
             out.append(_UNESC[two])

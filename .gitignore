@@ -2,6 +2,7 @@
 **/apk/
 **/orig/
 **/build/
+!cn-patch/tools/build/
 **/out/
 **/extract/
 **/probe/
