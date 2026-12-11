@@ -263,7 +263,7 @@ TM 格式约定（所有 TM 任务共用）：
 
 ✅ **DS 落地（2026-12-10）**
 - 输入：国服客户端实际用维护者给的 `D:\Tools\国服\com.gg.touhoulw_6.6.0.apk`（1.8GB，2024-11-20），包名 `com.gg.touhoulw`。
-- 产物：`repository/tm/cn_inherit/<Table>.tsv`（188 张）、`tm/reports/cn-align-report.md`、`cn-patch/tools/tm/cn_align.py`。
+- 产物：`repository/tm/cn_inherit/<Table>.tsv`（188 张对齐、100 张有文本落表）、`tm/reports/cn-align-report.md`、`cn-patch/tools/tm/cn_align.py`。
 - 结果：`rows 587,039 / translated 230,349 / suspect 36,365 / conflicts 19,643 / skipped 25 / errors 0`；国服 215 张表对齐 188 张，其余 27 张国服版本较旧或表名不同，已列报告。
 - 注意：conflicts 是“两边都有中文但译法不同”，不是错误；逐条在报告里，合并时按优先级裁决。
 
