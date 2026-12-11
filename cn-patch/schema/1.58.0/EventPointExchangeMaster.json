@@ -77,7 +77,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（exchange_start_at）"
+  "translatable_reason": "数据：日期时间"
  },
  {
   "index": 10,
@@ -85,6 +85,6 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（exchange_end_at）"
+  "translatable_reason": "数据：日期时间"
  }
 ]

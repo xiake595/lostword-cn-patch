@@ -35,9 +35,9 @@
   "index": 4,
   "name": "name",
   "type": "string",
-  "is_text": false,
-  "translatable": false,
-  "translatable_reason": "非字符串列"
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "v1.5.2 已发布中文（849 格）"
  },
  {
   "index": 5,
@@ -45,7 +45,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（866 格）"
  },
  {
   "index": 6,
@@ -61,7 +61,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "数据：日期时间"
  },
  {
   "index": 8,
@@ -69,6 +69,6 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（end_at）"
+  "translatable_reason": "数据：日期时间"
  }
 ]

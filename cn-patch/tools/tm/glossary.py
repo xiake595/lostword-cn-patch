@@ -22,7 +22,8 @@ try:  # 本机配置优先（tools/tlw.local.json），缺省回落到仓库旁�
     WORK = Path(tlwconfig.config.get("paths", {}).get("work") or _WORK_DEFAULT)
 except Exception:  # noqa: BLE001
     WORK = _WORK_DEFAULT
-BASE = WORK / "baseline-1.58.0"
+BASE = WORK / "baseline-1.58.0" / "cache"
+CN = WORK / "cn-client" / "cache"
 TM_STORY = REPO / "tm" / "story"
 OUT = REPO / "tm" / "glossary.tsv"
 REPORT = REPO / "tm" / "reports" / "glossary-report.md"
@@ -200,9 +201,17 @@ RULING_CN = {
     "Alice Margatroid": "爱丽丝·玛格特罗伊德",
     "Ibaraki-Douji's Arm": "茨木童子之臂",
     "Wordsmith No. 25": "言语大师25号",
+    # 1.58 新角色：国服没有，脚本按 person_id/kana 推断的名字有误（复审 F4），
+    # 维护者 2026-12-10 采用 THBWiki 写法
+    "Chimi Houjuu": "封兽魑魅",
+    "Chimi": "魑魅",
+    "Nareko Michigami": "道神驯子",
+    "Nareko": "驯子",
+    "Ubame Chirizuka": "尘冢姥芽",
+    "Ubame": "姥芽",
 }
 # 明确错配的候选，不再列出（Chiyari 是血枪；千亦是天弓千亦）
-BAD_CANDIDATES = {"Chiyari": {"千亦"}}
+BAD_CANDIDATES = {"Chiyari": {"千亦"}, "Chimi": {"千亦"}, "Chimi Houjuu": {"千亦"}}
 
 
 def norm_cn(x):

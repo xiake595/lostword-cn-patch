@@ -13,7 +13,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（14884 格）"
  },
  {
   "index": 2,
@@ -21,7 +21,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（2616 格）"
  },
  {
   "index": 3,
@@ -205,6 +205,6 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable_reason": "v1.5.2 已发布中文（220 格）"
  }
 ]

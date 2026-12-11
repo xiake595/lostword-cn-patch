@@ -21,7 +21,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "数据：标识符/资源名"
+  "translatable_reason": "列名规则（arena_point_exchange_group_ids，id 列表）"
  },
  {
   "index": 3,
@@ -29,7 +29,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "数据：日期时间"
  },
  {
   "index": 4,
@@ -37,6 +37,6 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（end_at）"
+  "translatable_reason": "数据：日期时间"
  }
 ]

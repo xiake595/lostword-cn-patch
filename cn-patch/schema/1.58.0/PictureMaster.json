@@ -52,8 +52,8 @@
   "name": "circle_name",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  },
  {
   "index": 7,

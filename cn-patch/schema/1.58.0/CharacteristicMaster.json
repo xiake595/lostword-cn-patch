@@ -13,7 +13,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（440 格）"
  },
  {
   "index": 2,
@@ -21,7 +21,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（436 格）"
  },
  {
   "index": 3,
@@ -77,7 +77,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（439 格）"
  },
  {
   "index": 10,
@@ -85,7 +85,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（435 格）"
  },
  {
   "index": 11,
@@ -141,7 +141,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（439 格）"
  },
  {
   "index": 18,
@@ -149,7 +149,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（436 格）"
  },
  {
   "index": 19,
@@ -205,7 +205,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（436 格）"
  },
  {
   "index": 26,
@@ -213,7 +213,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（436 格）"
  },
  {
   "index": 27,

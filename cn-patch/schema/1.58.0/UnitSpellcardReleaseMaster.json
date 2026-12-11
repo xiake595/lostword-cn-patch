@@ -68,8 +68,8 @@
   "name": "reset_skill_index_list",
   "type": "string",
   "is_text": true,
-  "translatable": false,
-  "translatable_reason": "数据：JSON/数组"
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 9,

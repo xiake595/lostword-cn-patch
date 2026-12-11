@@ -21,7 +21,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（230 格）"
  },
  {
   "index": 3,
@@ -84,8 +84,8 @@
   "name": "event_point_ids",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "文案"
+  "translatable": false,
+  "translatable_reason": "列名规则（event_point_ids，id 列表）"
  },
  {
   "index": 11,
@@ -93,7 +93,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 12,

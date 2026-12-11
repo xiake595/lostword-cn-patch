@@ -52,16 +52,16 @@
   "name": "boss_title",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 7,
   "name": "boss_subtitle",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 8,
@@ -101,7 +101,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 13,
@@ -109,6 +109,6 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（end_at）"
+  "translatable_reason": "无样本，默认不可译"
  }
 ]

@@ -52,7 +52,7 @@
   "name": "custom_parameter",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "列名规则（custom_parameter）"
  }
 ]

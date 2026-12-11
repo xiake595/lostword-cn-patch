@@ -19,9 +19,9 @@
   "index": 2,
   "name": "event_id",
   "type": "int",
-  "is_text": false,
-  "translatable": false,
-  "translatable_reason": "非字符串列"
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "v1.5.2 已发布中文（175 格）"
  },
  {
   "index": 3,

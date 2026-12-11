@@ -65,6 +65,25 @@ def read_tsv(path):
             yield parse_line(line)
 
 
+def prune_tsv(dir_path, keep: set[str]) -> list[str]:
+    """Delete `*.tsv` files in `dir_path` whose name is not in `keep` (F1).
+
+    Extractors must call this after writing so a table that is no longer produced
+    (dropped column, table no longer inherited) does not leave a stale TSV behind.
+    """
+    from pathlib import Path
+
+    removed = []
+    d = Path(dir_path)
+    if not d.is_dir():
+        return removed
+    for p in sorted(d.glob("*.tsv")):
+        if p.name not in keep:
+            p.unlink()
+            removed.append(p.name)
+    return removed
+
+
 def cjk_ratio(s: str) -> float:
     if not s:
         return 0.0

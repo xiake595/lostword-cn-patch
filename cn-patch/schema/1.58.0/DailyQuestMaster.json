@@ -13,7 +13,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "文案"
+  "translatable_reason": "v1.5.2 已发布中文（25 格）"
  },
  {
   "index": 2,
@@ -93,7 +93,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "数据：日期时间"
  },
  {
   "index": 12,
@@ -101,7 +101,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（end_at）"
+  "translatable_reason": "数据：日期时间"
  },
  {
   "index": 13,

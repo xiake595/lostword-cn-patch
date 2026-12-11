@@ -293,7 +293,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable_reason": "文案"
  },
  {
   "index": 37,
@@ -301,7 +301,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable_reason": "文案"
  },
  {
   "index": 38,
@@ -309,7 +309,7 @@
   "type": "string",
   "is_text": true,
   "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable_reason": "文案"
  },
  {
   "index": 39,

@@ -36,15 +36,15 @@
   "name": "title",
   "type": "string",
   "is_text": true,
-  "translatable": false,
-  "translatable_reason": "数据：官方原文含假名（日文列，不译）"
+  "translatable": true,
+  "translatable_reason": "v1.5.2 已发布中文（304 格）"
  },
  {
   "index": 5,
   "name": "comic_filepath",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "列名规则（comic_filepath）"
  }
 ]

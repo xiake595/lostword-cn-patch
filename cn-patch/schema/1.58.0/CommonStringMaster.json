@@ -12,8 +12,8 @@
   "name": "japanese_value",
   "type": "string",
   "is_text": true,
-  "translatable": false,
-  "translatable_reason": "数据：官方原文含假名（日文列，不译）"
+  "translatable": true,
+  "translatable_reason": "v1.5.2 已发布中文（674 格）"
  },
  {
   "index": 2,
@@ -28,15 +28,15 @@
   "name": "chinese_value",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 4,
   "name": "french_value",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "无样本，默认不可译"
  }
 ]

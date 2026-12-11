@@ -48,7 +48,8 @@ def main() -> None:
                     continue
                 for ln, line in enumerate(fh, start=2):
                     parts = line.rstrip("\r\n").split("\t")
-                    if st is not None and (st >= len(parts) or parts[st] not in ('translated', 'new')):
+                    if st is not None and (st >= len(parts) or parts[st] not in (
+                            "translated", "new", "new_empty", "new_real", "new_cn_only")):
                         continue
                     for i in idxs:
                         if i >= len(parts) or not parts[i]:

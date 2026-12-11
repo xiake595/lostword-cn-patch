@@ -30,7 +30,7 @@ sys.path.insert(0, str(REPO / "cn-patch" / "tools" / "master"))
 sys.path.insert(0, str(REPO / "cn-patch" / "tools" / "tm"))
 sys.path.insert(0, str(REPO / "tools"))
 import lwmaster  # noqa: E402
-from tmlib import esc  # noqa: E402
+from tmlib import esc, prune_tsv  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 _WORK_DEFAULT = REPO.parent / "work"
@@ -94,6 +94,7 @@ def main() -> None:
 
     stats = []
     gb_rows = []
+    produced: set[str] = set()
     for table, base_path in sorted(base_by_table.items()):
         pack_name = pack_files.get(base_path.name)
         schema_path = SCHEMA / f"{table}.json"
@@ -120,12 +121,14 @@ def main() -> None:
                     continue
                 key = f"master:{table}:{rid}:{idx}"
                 if not zh:
-                    status = "new"
-                    new += 1
+                    # F5：status 里直接区分官方英文空 / 真有英文待译，机翻批次不用再判断
                     if not en.strip():
+                        status = "new_empty"
                         new_empty += 1
                     else:
+                        status = "new_real"
                         new_real += 1
+                    new += 1
                 elif zh == en:
                     status = "untranslated"
                     untranslated += 1
@@ -147,6 +150,10 @@ def main() -> None:
                     gb_rows.append((table, rid, idx, col["name"], norm_text(en), norm_text(zh)))
                 if status == "untranslated" and WORD.search(en):
                     note += "; 待机翻"
+                elif status == "new_empty":
+                    note += "; 官方英文为空"
+                elif status == "new_real":
+                    note += "; 待翻译"
                 lines.append("\t".join(esc(v) for v in [
                     key, norm_text(en), "", norm_text(zh) if isinstance(zh, str) else "", status, "v152", note,
                 ]))
@@ -158,14 +165,16 @@ def main() -> None:
                 zh = lwmaster.to_py(cn_rows[rid].items[idx]) if idx < len(cn_rows[rid].items) else ""
                 if isinstance(zh, str) and zh:
                     lines.append("\t".join(esc(v) for v in [
-                        f"master:{table}:{rid}:{idx}", "", "", norm_text(zh), "new", "v152", "仅国服有这一行",
+                        f"master:{table}:{rid}:{idx}", "", "", norm_text(zh), "new_cn_only", "v152", "仅国服有这一行",
                     ]))
         (OUT / f"{table}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        produced.add(f"{table}.tsv")
         stats.append({"table": table, "rows": len(base_rows), "cells": len(lines) - 1,
                       "translated": translated, "untranslated": untranslated, "new": new,
                       "new_empty": new_empty, "new_real": new_real, "suspect": suspect,
                       "mt_pool": mt_pool, "gb_bad": bad})
 
+    pruned = prune_tsv(OUT, produced)  # F1：本次没有产出的旧 TSV 删掉
     lint = REPO / "tm" / "reports" / "gb2312-lint.tsv"
     with lint.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write("table\trow\tcol_index\tcolumn\ten\tcn\n")
@@ -178,8 +187,8 @@ def main() -> None:
     tot = {k: sum(s[k] for s in ok) for k in keys}
     rep = ["# 主表 TM 报告（T1.2，R2/R3 修正版）", "",
            f"- 汉化数据包：`{PACK}`", f"- 官方基线：`{BASE}`", f"- schema：`{SCHEMA}`",
-           "- 只抽取 `translatable=true` 的列（R2）；new 拆成官方英文空/非空（R3）；假名判定排除「・」「ー」。",
-           f"- 产出表数：{len(ok)}  失败：{len(err)}", "",
+           "- 只抽取 `translatable=true` 的列（R2）；status 直接区分 `new_empty`（官方英文为空）与 `new_real`（真正待译）（F5）；假名判定排除「・」「ー」。",
+           f"- 产出表数：{len(ok)}  失败：{len(err)}  清理旧文件：{len(pruned)}", "",
            "## 汇总", "",
            "| 指标 | 数值 |", "| --- | --- |"]
     rep += [f"| {label} | {tot[k]} |" for k, label in [
@@ -195,7 +204,7 @@ def main() -> None:
     if err:
         rep += ["", "## 失败", ""] + [f"- {s['table']}: {s['error']}" for s in err]
     REPORT.write_text("\n".join(rep) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps({"tables": len(ok), "errors": len(err), **tot}, ensure_ascii=False))
+    print(json.dumps({"tables": len(ok), "errors": len(err), "pruned": len(pruned), **tot}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

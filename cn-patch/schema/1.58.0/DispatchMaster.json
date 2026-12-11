@@ -20,16 +20,16 @@
   "name": "name",
   "type": "string",
   "is_text": true,
-  "translatable": false,
-  "translatable_reason": "数据：JSON/数组"
+  "translatable": true,
+  "translatable_reason": "v1.5.2 已发布中文（192 格）"
  },
  {
   "index": 3,
   "name": "description",
   "type": "string",
   "is_text": true,
-  "translatable": true,
-  "translatable_reason": "无样本，按默认可译"
+  "translatable": false,
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 4,
@@ -173,7 +173,7 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（start_at）"
+  "translatable_reason": "无样本，默认不可译"
  },
  {
   "index": 22,
@@ -181,6 +181,6 @@
   "type": "string",
   "is_text": true,
   "translatable": false,
-  "translatable_reason": "列名规则（end_at）"
+  "translatable_reason": "无样本，默认不可译"
  }
 ]

@@ -25,7 +25,7 @@ BASE = WORK / "baseline-1.58.0"
 sys.path.insert(0, str(REPO / "cn-patch" / "tools" / "master"))
 sys.path.insert(0, str(REPO / "cn-patch" / "tools" / "tm"))
 import lwmaster  # noqa: E402
-from tmlib import esc, read_tsv  # noqa: E402
+from tmlib import esc, prune_tsv, read_tsv  # noqa: E402
 
 KANA = re.compile(r"[\u3040-\u3096\u3099-\u309a\u309d-\u30fa\u30fd-\u30fe]")
 ROW_OK = 0.80
@@ -75,6 +75,7 @@ def main() -> None:
                 v152[parts[0]] = (parts[3], parts[4])
 
     stats, skipped, errors, conflicts = [], [], [], []
+    produced: set[str] = set()
     mismatch_rows = []      # (table, rid, same_rate)
     v152_affected = []      # (table, rid, col, v152 value)
     total = translated = suspect = untranslated = misaligned = missing_total = 0
@@ -164,6 +165,7 @@ def main() -> None:
                 ]))
         if len(lines) > 1:
             (out / f"{table}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+            produced.add(f"{table}.tsv")
         total += len(lines) - 1
         translated += t_trans
         suspect += t_sus
@@ -175,6 +177,7 @@ def main() -> None:
                       "translated": t_trans, "untranslated": t_untrans, "suspect": t_sus, "misaligned": t_mis})
 
     # 清单与报告
+    pruned = prune_tsv(out, produced)  # F1：不再产出的表删掉，避免旧状态被 T2 读进去
     reports = Path(args.report).parent
     reports.mkdir(parents=True, exist_ok=True)
     with (reports / "id-content-mismatch.tsv").open("w", encoding="utf-8", newline="\n") as fh:
@@ -189,7 +192,7 @@ def main() -> None:
     rep = ["# 国服对齐报告（T1.6，R1/R2 修正版）", "",
            f"- 国服缓存：`{args.cn}`（{len(cn_cat['AssetInfos'])} 张主表）",
            f"- GL 基线：`{gl_dir}`", f"- schema：`{schema_dir}`",
-           f"- 产出表数：{len(stats)}  跳过：{len(skipped)}  失败：{len(errors)}",
+           f"- 产出表数：{len(stats)}  跳过：{len(skipped)}  失败：{len(errors)}  清理旧文件：{len(pruned)}",
            f"- 判据：同 id 行的非文案列（数值/枚举/id）相同率 < {ROW_OK:.0%} 判跨服不一致；整表 < {TABLE_OK:.0%} 整表不继承。",
            "",
            f"合计对齐行：{total}；translated {translated}；suspect {suspect}；untranslated {untranslated}；misaligned {misaligned}。",
@@ -211,7 +214,8 @@ def main() -> None:
     print(json.dumps({"tables": len(stats), "rows": total, "translated": translated,
                       "suspect": suspect, "untranslated": untranslated, "misaligned": misaligned,
                       "mismatch_rows": len(mismatch_rows), "v152_affected": len(v152_affected),
-                      "conflicts": len(conflicts), "skipped": len(skipped), "errors": len(errors)},
+                      "conflicts": len(conflicts), "skipped": len(skipped), "errors": len(errors),
+                      "pruned": len(pruned)},
                      ensure_ascii=False))
 
 
