@@ -3,78 +3,104 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "unit_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 2,
   "name": "level",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 3,
   "name": "level_limitbreak",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 4,
   "name": "rank",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 5,
   "name": "rare",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 6,
   "name": "skill1_level",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 7,
   "name": "skill2_level",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 8,
   "name": "skill3_level",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 9,
   "name": "costume_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 10,
   "name": "trust",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 11,
   "name": "is_status_max",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 12,
   "name": "is_irremovable",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  }
 ]

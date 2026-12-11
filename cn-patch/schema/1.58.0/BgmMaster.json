@@ -3,48 +3,64 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "name",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 2,
   "name": "original_name",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 3,
   "name": "artist_name",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 4,
   "name": "display_order",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 5,
   "name": "jacket_image",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "列名规则（jacket_image）"
  },
  {
   "index": 6,
   "name": "detail_text",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 7,
   "name": "unit_id",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  }
 ]

@@ -3,18 +3,24 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "bullet_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 2,
   "name": "race_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  }
 ]

@@ -3,24 +3,32 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "expansion_rank",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 2,
   "name": "slot_count",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 3,
   "name": "consume_orb",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  }
 ]

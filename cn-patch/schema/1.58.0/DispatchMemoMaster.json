@@ -3,18 +3,24 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "dispatch_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 2,
   "name": "memo",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  }
 ]

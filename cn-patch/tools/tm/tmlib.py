@@ -56,7 +56,7 @@ def read_tsv(path):
     with open(path, encoding="utf-8", newline="\n") as fh:
         first = True
         for line in fh:
-            line = line.rstrip("\n")
+            line = line.rstrip("\r\n")
             if first:
                 first = False
                 continue

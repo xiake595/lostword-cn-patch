@@ -3,114 +3,152 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "floor",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 2,
   "name": "title",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 3,
   "name": "comic_title",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 4,
   "name": "battle_id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 5,
   "name": "comic_filepath",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：资源文件名"
  },
  {
   "index": 6,
   "name": "preview_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 7,
   "name": "clear_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 8,
   "name": "boss_flg",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 9,
   "name": "floor_select_banner",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  },
  {
   "index": 10,
   "name": "floor_background",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  },
  {
   "index": 11,
   "name": "drop_group1_id_for_first",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 12,
   "name": "drop_group2_id_for_first",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 13,
   "name": "drop_group3_id_for_first",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 14,
   "name": "drop_group4_id_for_first",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 15,
   "name": "drop_group1_id_for_repetition",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 16,
   "name": "drop_group2_id_for_repetition",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 17,
   "name": "drop_group3_id_for_repetition",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 18,
   "name": "drop_group4_id_for_repetition",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  }
 ]

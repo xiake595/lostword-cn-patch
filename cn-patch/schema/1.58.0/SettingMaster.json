@@ -3,18 +3,24 @@
   "index": 0,
   "name": "key",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  },
  {
   "index": 1,
   "name": "value",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：标识符/资源名"
  },
  {
   "index": 2,
   "name": "description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": false,
+  "translatable_reason": "数据：官方原文含假名（日文列，不译）"
  }
 ]

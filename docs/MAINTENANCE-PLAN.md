@@ -170,6 +170,8 @@ v1.5.2 的 79 张汉化主表与 1.58.0 官方基线逐行比较：
 
 ### M1 译文库（TM）
 
+> **状态（2026-12-10，R1/R2 已修）**：DS 已交付 T1.1–T1.6，Claude 审查提出 R1–R8，当轮全部处理完，详见 [`M1-DATA-STATUS.md` 第五节](M1-DATA-STATUS.md)。R1：逐行内容校验后 11,313 格降为 `misaligned`、v1.5.2 受影响已译格 8,009；R2：schema 增加可译标记，可译列 189 / 不可译 2,302；其余 R3–R8 见文档。M1 可进入 M2，回写只处理 `translatable=true` 且未降级的格。
+
 TM 格式约定（所有 TM 任务共用）：
 - 目录 `tm/`。是否入 git 见决策 D2。
 - UTF-8 TSV，每张表或每个 bundle 一个文件，列为：`key  en  jp  cn  status  source  note`。

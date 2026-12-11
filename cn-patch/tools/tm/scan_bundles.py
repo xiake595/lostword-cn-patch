@@ -6,9 +6,17 @@ from pathlib import Path
 
 import UnityPy
 
-REPO = Path(r"D:\Codex_Project\Lostword\repository")
+REPO = Path(__file__).resolve().parents[3]
+_WORK_DEFAULT = REPO.parent / "work"
+try:  # 本机配置优先（tools/tlw.local.json），缺省回落到仓库旁的 work/
+    import sys
+    sys.path.insert(0, str(REPO / "tools"))
+    import tlwconfig  # noqa: E402
+    WORK = Path(tlwconfig.config.get("paths", {}).get("work") or _WORK_DEFAULT)
+except Exception:  # noqa: BLE001
+    WORK = _WORK_DEFAULT
 PACK = REPO / "integrated" / "assets" / "lwlocal.zip"
-OUT = Path(r"D:\Codex_Project\Lostword\work\mumu-diff\bundle-scan.csv")
+OUT = WORK / "mumu-diff" / "bundle-scan.csv"
 
 z = zipfile.ZipFile(PACK)
 names = [n for n in z.namelist() if n.startswith("lwlocal/bundles/") and n.endswith("/__data")]

@@ -3,138 +3,184 @@
   "index": 0,
   "name": "id",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 1,
   "name": "name",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 2,
   "name": "description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 3,
   "name": "resist_ability_description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 4,
   "name": "good_element_take_damage_rate",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 5,
   "name": "weak_element_take_damage_rate",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 6,
   "name": "element_ability_description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 7,
   "name": "good_element_give_damage_rate",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 8,
   "name": "weak_element_give_damage_rate",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 9,
   "name": "barrier_ability_description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 10,
   "name": "burning_barrier_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 11,
   "name": "frozen_barrier_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 12,
   "name": "electrified_barrier_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 13,
   "name": "poisoning_barrier_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 14,
   "name": "blackout_barrier_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 15,
   "name": "boost_ability_description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 16,
   "name": "boost_power_divergence_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 17,
   "name": "boost_power_divergence_range",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 18,
   "name": "purge_ability_description",
   "type": "string",
-  "is_text": true
+  "is_text": true,
+  "translatable": true,
+  "translatable_reason": "文案"
  },
  {
   "index": 19,
   "name": "purge_barrier_diffusion_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 20,
   "name": "purge_barrier_diffusion_range",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 21,
   "name": "boost_buff_effect_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  },
  {
   "index": 22,
   "name": "purge_buff_effect_type",
   "type": "int",
-  "is_text": false
+  "is_text": false,
+  "translatable": false,
+  "translatable_reason": "非字符串列"
  }
 ]

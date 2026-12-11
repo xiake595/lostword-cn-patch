@@ -37,8 +37,14 @@ import UnityPy
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-REPO = r'D:\Codex_Project\Lostword\repository'
-WORK = r'D:\Codex_Project\Lostword\work'
+REPO = Path(__file__).resolve().parents[3]
+_WORK_DEFAULT = REPO.parent / "work"
+try:  # 本机配置优先（tools/tlw.local.json），缺省回落到仓库旁的 work/
+    sys.path.insert(0, str(REPO / "tools"))
+    import tlwconfig  # noqa: E402
+    WORK = Path(tlwconfig.config.get("paths", {}).get("work") or _WORK_DEFAULT)
+except Exception:  # noqa: BLE001
+    WORK = _WORK_DEFAULT
 ZIP_PATH = os.path.join(REPO, r'integrated\assets\lwlocal.zip')
 BASE = os.path.join(WORK, r'baseline-1.58.0\UnityCache\Shared')
 OUT_UI = os.path.join(REPO, r'tm\ui')
@@ -618,7 +624,7 @@ def report_md(ctx):
     A(f'- 官方基线 1.58.0：`{BASE}`')
     A('- 配对方式：bundle 目录名（containerKey/bundleHash）逐一对齐，汉化包内 702 个 bundle '
       '在基线中 702 个精确命中，0 缺失。')
-    A(f'- 剧情包（m_Container 路径含 `assets/east/comics/`）排除 {ctx["n_comic"]} 个；'
+    A(f'- 剧情包（按 `m_odrlist` 判定为 ComicScript）排除 {ctx["n_comic"]} 个；'
       f'UI/资源包 **{ctx["n_ui"]}** 个。')
     A('')
     A('## 一、文本 TM')

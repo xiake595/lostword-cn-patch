@@ -14,9 +14,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lwmaster  # noqa: E402
 from tmlib import read_tsv  # noqa: E402
 
-REPO = Path(r"D:\Codex_Project\Lostword\repository")
-BASE = Path(r"D:\Codex_Project\Lostword\work\baseline-1.58.0\cache")
-CN = Path(r"D:\Codex_Project\Lostword\work\cn-client\cache")
+REPO = Path(__file__).resolve().parents[3]
+_WORK_DEFAULT = REPO.parent / "work"
+try:  # 本机配置优先（tools/tlw.local.json），缺省回落到仓库旁的 work/
+    sys.path.insert(0, str(REPO / "tools"))
+    import tlwconfig  # noqa: E402
+    WORK = Path(tlwconfig.config.get("paths", {}).get("work") or _WORK_DEFAULT)
+except Exception:  # noqa: BLE001
+    WORK = _WORK_DEFAULT
+BASE = WORK / "baseline-1.58.0"
 TM_STORY = REPO / "tm" / "story"
 OUT = REPO / "tm" / "glossary.tsv"
 REPORT = REPO / "tm" / "reports" / "glossary-report.md"
@@ -169,6 +175,68 @@ for (en_l, cat), slot in sorted(cand.items()):
         note = (note + "; " if note else "") + "其它候选: " + " / ".join(others)
         conflicts.append((slot["en"], cat, best[0], others, best[1]))
     rows_out.append([slot["en"], "", best[0], cat, best[1], note])
+
+
+# ---- 维护者裁定（2026-12-10）----
+# 一律整词替换，避免“斯卡雷特/斯卡蕾特”并存；日文字形统一为简体。
+RULING_REPLACE = [
+    ("博麗霊夢", "博丽灵梦"),
+    ("霊夢", "灵梦"),
+    ("岡崎夢美", "冈崎梦美"),
+    ("宇佐見蓮子", "宇佐见莲子"),
+    ("神綺", "神绮"),
+    ("夢月", "梦月"),
+    ("夢美", "梦美"),
+    ("蓮子", "莲子"),
+    ("斯卡雷特", "斯卡蕾特"),
+    ("幽霊", "幽灵"),
+    ("無）", "无）"),
+    ("玛格特洛依德", "玛格特罗伊德"),
+]
+# 指定英文条目的最终用词（全名与短名分开：卡片用全名，名册/列表用短名）
+RULING_CN = {
+    "Flandre Scarlet": "芙兰朵露·斯卡蕾特",
+    "Remilia Scarlet": "蕾米莉亚·斯卡蕾特",
+    "Alice Margatroid": "爱丽丝·玛格特罗伊德",
+    "Ibaraki-Douji's Arm": "茨木童子之臂",
+    "Wordsmith No. 25": "言语大师25号",
+}
+# 明确错配的候选，不再列出（Chiyari 是血枪；千亦是天弓千亦）
+BAD_CANDIDATES = {"Chiyari": {"千亦"}}
+
+
+def norm_cn(x):
+    x = str(x)
+    for a, b in RULING_REPLACE:
+        x = x.replace(a, b)
+    return x
+
+
+def apply_rulings(rows, conflicts):
+    for r in rows:
+        r[2] = RULING_CN.get(r[0], norm_cn(r[2]))
+        if r[5]:
+            keep = []
+            for part in str(r[5]).split("; "):
+                if part.startswith("其它候选: "):
+                    cands = [c for c in part[len("其它候选: "):].split(" / ")
+                             if norm_cn(c) != r[2] and c not in BAD_CANDIDATES.get(r[0], set())]
+                    if cands:
+                        keep.append("其它候选: " + " / ".join(cands))
+                elif part.strip():
+                    keep.append(part)
+            r[5] = "; ".join(keep)
+    kept = []
+    for c in conflicts:
+        cn = RULING_CN.get(c[0], norm_cn(c[2]))
+        others = [o for o in c[3]
+                  if norm_cn(o) != cn and o not in BAD_CANDIDATES.get(c[0], set())]
+        if others:
+            kept.append((c[0], c[1], cn, others, c[4]))
+    return rows, kept
+
+
+rows_out, conflicts = apply_rulings(rows_out, conflicts)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
