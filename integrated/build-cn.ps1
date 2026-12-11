@@ -127,6 +127,11 @@ function Py { & $pythonCmd @pythonPrefix @args }
 $r8         = $R8Jar
 $ks         = $KeyStore
 $pass       = $env:TLW_KEYSTORE_PASSWORD
+if (-not $pass) {
+    # 维护者已把密码设为用户环境变量；当前会话可能还没继承到，回读注册表。
+    $pass = [Environment]::GetEnvironmentVariable('TLW_KEYSTORE_PASSWORD', 'User')
+    if ($pass) { $env:TLW_KEYSTORE_PASSWORD = $pass }
+}
 if (-not $pass) { throw "Set TLW_KEYSTORE_PASSWORD before building." }
 
 $sw = [Diagnostics.Stopwatch]::StartNew()

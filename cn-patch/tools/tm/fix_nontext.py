@@ -25,11 +25,12 @@ KEY_NAME = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")   # APP_MISSION_TITLE_
 DASHES = re.compile(r"^-{1,4}$")                                # -, --
 FULLWIDTH_Q = re.compile(r"^[？]+$")                            # ？？？
 NUMERIC = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 
 NOTE_TAG = "F6 非译文·待人工翻译"
 
 
-def classify(cn: str) -> str | None:
+def classify(cn: str, pure_english: bool = False) -> str | None:
     v = (cn or "").strip()
     if not v:
         return None
@@ -41,6 +42,8 @@ def classify(cn: str) -> str | None:
         return "fullwidth_question"
     if NUMERIC.match(v):
         return "numeric"
+    if pure_english and not CJK.search(v):
+        return "pure_english"
     return None
 
 
@@ -59,6 +62,9 @@ def main() -> None:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--skip-top", default="story",
                     help="comma-separated top-level TM dirs to leave alone (default: story)")
+    ap.add_argument("--pure-english", action="store_true",
+                    help="also treat any translated value without a CJK char as non-text "
+                         "(维护者决定：这类保留官方英文，不写回国服写法)")
     args = ap.parse_args()
     skip = {s for s in args.skip_top.split(",") if s}
 
@@ -84,7 +90,7 @@ def main() -> None:
                 out.append(line)
                 continue
             if q[si] == "translated":
-                kind = classify(q[ci])
+                kind = classify(q[ci], args.pure_english)
                 if kind:
                     hits.append((rel, q[0], q[en_i] if en_i < len(q) else "", q[ci], q[si], kind))
                     per[kind] += 1
