@@ -1,0 +1,26 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "piece_exchange_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

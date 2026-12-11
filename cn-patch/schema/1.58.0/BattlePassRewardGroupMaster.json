@@ -1,0 +1,20 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "icon_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "lottery_count",
+  "type": "int",
+  "is_text": false
+ }
+]

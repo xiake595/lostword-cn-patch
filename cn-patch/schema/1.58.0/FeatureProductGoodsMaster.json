@@ -1,0 +1,32 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "feature_product_shop_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "shop_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "product_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "priority",
+  "type": "int",
+  "is_text": false
+ }
+]

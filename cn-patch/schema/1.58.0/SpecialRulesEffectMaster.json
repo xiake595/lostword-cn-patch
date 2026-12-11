@@ -1,0 +1,44 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "rules_effect_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "sub_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "value",
+  "type": "float",
+  "is_text": false
+ }
+]

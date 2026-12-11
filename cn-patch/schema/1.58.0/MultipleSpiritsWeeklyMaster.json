@@ -1,0 +1,152 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "wave1_multiple_spirits_weekly_enemy1_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "wave1_multiple_spirits_weekly_enemy2_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "wave1_multiple_spirits_weekly_enemy3_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "wave2_multiple_spirits_weekly_enemy1_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "wave2_multiple_spirits_weekly_enemy2_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "wave2_multiple_spirits_weekly_enemy3_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "wave3_multiple_spirits_weekly_enemy1_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "wave3_multiple_spirits_weekly_enemy2_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "wave3_multiple_spirits_weekly_enemy3_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "challenge_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 13,
+  "name": "bgm",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "last_wave_bgm",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "special_rules_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "thumbnail_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 17,
+  "name": "reward_thumbnail_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 18,
+  "name": "reward_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "reward_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 23,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 24,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ }
+]

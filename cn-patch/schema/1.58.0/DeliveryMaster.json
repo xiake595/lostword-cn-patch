@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "valid_days",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "price_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "banner_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

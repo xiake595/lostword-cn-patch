@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "bronze_drop_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "silver_drop_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "gold_drop_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "battle_background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "area_background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "bgm",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "index": 0,
+  "name": "text_key",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 1,
+  "name": "japanese_value",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "english_value",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "chinese_value",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "french_value",
+  "type": "string",
+  "is_text": true
+ }
+]

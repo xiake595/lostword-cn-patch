@@ -1,0 +1,368 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "specification",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "magazine0_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "magazine0_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "magazine0_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "magazine0_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "magazine1_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "magazine1_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "magazine1_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "magazine1_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "magazine1_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "magazine2_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "magazine2_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "magazine2_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "magazine2_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "magazine2_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "magazine3_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "magazine3_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "magazine3_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "magazine3_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "magazine3_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "magazine4_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 25,
+  "name": "magazine4_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 26,
+  "name": "magazine4_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 27,
+  "name": "magazine4_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "magazine4_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "magazine5_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "magazine5_bullet_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 31,
+  "name": "magazine5_bullet_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 32,
+  "name": "magazine5_bullet_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 33,
+  "name": "magazine5_bullet_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 34,
+  "name": "phantasm_power_up_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 35,
+  "name": "shot_level0_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 36,
+  "name": "shot_level1_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 37,
+  "name": "shot_level2_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 38,
+  "name": "shot_level3_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 39,
+  "name": "shot_level4_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 40,
+  "name": "shot_level5_power_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 41,
+  "name": "spellcard_skill1_effect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 42,
+  "name": "spellcard_skill1_level_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 43,
+  "name": "spellcard_skill1_level_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 44,
+  "name": "spellcard_skill1_timing",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 45,
+  "name": "spellcard_skill2_effect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 46,
+  "name": "spellcard_skill2_level_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 47,
+  "name": "spellcard_skill2_level_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 48,
+  "name": "spellcard_skill2_timing",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 49,
+  "name": "spellcard_skill3_effect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 50,
+  "name": "spellcard_skill3_level_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 51,
+  "name": "spellcard_skill3_level_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 52,
+  "name": "spellcard_skill3_timing",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 53,
+  "name": "spellcard_skill4_effect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 54,
+  "name": "spellcard_skill4_level_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 55,
+  "name": "spellcard_skill4_level_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 56,
+  "name": "spellcard_skill4_timing",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 57,
+  "name": "spellcard_skill5_effect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 58,
+  "name": "spellcard_skill5_level_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 59,
+  "name": "spellcard_skill5_level_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 60,
+  "name": "spellcard_skill5_timing",
+  "type": "int",
+  "is_text": false
+ }
+]

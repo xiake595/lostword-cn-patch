@@ -1,0 +1,32 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "rare",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "level_limitbreak",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "reincarnation_stage",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "phantasm_cost",
+  "type": "int",
+  "is_text": false
+ }
+]

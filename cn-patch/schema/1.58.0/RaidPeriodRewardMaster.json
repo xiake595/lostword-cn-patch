@@ -1,0 +1,44 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "raid_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "period_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "round_number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "object_value",
+  "type": "int",
+  "is_text": false
+ }
+]

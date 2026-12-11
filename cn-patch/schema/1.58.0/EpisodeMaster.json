@@ -1,0 +1,86 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "chapter_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "section_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "sub_title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "normal_battle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "hard_battle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "lunatic_battle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "comic_filepath",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "open_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "open_param",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 13,
+  "name": "series_battle_stage_group_id",
+  "type": "int",
+  "is_text": false
+ }
+]

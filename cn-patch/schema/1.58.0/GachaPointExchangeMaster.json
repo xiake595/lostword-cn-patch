@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "gacha_point_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "need_point",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "is_pickup_only",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "exchange_limit_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

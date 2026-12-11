@@ -1,0 +1,110 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "pop_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "main_category_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "sub_category_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "purchase_orb_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "free_orb_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "available_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "monthly_available_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "daily_available_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "price_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "open_shop_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "banner_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 15,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 17,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

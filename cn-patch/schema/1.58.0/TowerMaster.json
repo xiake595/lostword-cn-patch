@@ -1,0 +1,116 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "floor",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "comic_title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "battle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "comic_filepath",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "preview_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "clear_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "boss_flg",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "floor_select_banner",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "floor_background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "drop_group1_id_for_first",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "drop_group2_id_for_first",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "drop_group3_id_for_first",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "drop_group4_id_for_first",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "drop_group1_id_for_repetition",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "drop_group2_id_for_repetition",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "drop_group3_id_for_repetition",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "drop_group4_id_for_repetition",
+  "type": "int",
+  "is_text": false
+ }
+]

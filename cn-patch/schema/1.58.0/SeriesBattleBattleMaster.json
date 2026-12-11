@@ -1,0 +1,296 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "difficulty",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "wave_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "wave1_enemy1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "wave1_enemy2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "wave1_enemy3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "wave2_enemy1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "wave2_enemy2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "wave2_enemy3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "wave3_enemy1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "wave3_enemy2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "wave3_enemy3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 13,
+  "name": "bgm",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "last_wave_background",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 15,
+  "name": "last_wave_bgm",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "player_exp",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "unit_exp",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "gold_lower_limit",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "gold_upper_limit",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "drop_group1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "drop_group2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "drop_group3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "drop_group4_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "destiny_drop_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 25,
+  "name": "challenge_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 26,
+  "name": "advantageous_role1",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 27,
+  "name": "advantageous_role2",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "advantageous_role3",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "advantageous_element1",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "advantageous_element2",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 31,
+  "name": "advantageous_element3",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 32,
+  "name": "advantageous_skill_info1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 33,
+  "name": "advantageous_skill_info2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 34,
+  "name": "advantageous_skill_info3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 35,
+  "name": "npc1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 36,
+  "name": "npc2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 37,
+  "name": "npc3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 38,
+  "name": "npc4_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 39,
+  "name": "npc5_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 40,
+  "name": "npc6_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 41,
+  "name": "rule",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 42,
+  "name": "rule_param_1",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 43,
+  "name": "rule_param_2",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 44,
+  "name": "rule_param_3",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 45,
+  "name": "score_bonus_master_id_type1",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 46,
+  "name": "score_bonus_master_id_type2",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 47,
+  "name": "score_bonus_master_id_type3",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 48,
+  "name": "score_bonus_master_id_type4",
+  "type": "int",
+  "is_text": false
+ }
+]

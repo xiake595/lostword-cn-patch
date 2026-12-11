@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "stage",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "life_point",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "yang_attack",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "yang_defense",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "yin_attack",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "yin_defense",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "speed",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "performance_type",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "value_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "price_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "price_step",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "condition_id",
+  "type": "int",
+  "is_text": false
+ }
+]

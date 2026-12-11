@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "original_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "artist_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "jacket_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "detail_text",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "unit_id",
+  "type": "string",
+  "is_text": true
+ }
+]

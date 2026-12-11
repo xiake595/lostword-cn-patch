@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "difficulty_coef_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "draw_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "roguelite_map_master_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "difficulty",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "progress_no",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "treasure_chance_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "position_x",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "comic_file_path",
+  "type": "string",
+  "is_text": true
+ }
+]

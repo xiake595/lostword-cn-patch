@@ -1,0 +1,248 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "album_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "rare",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "illustrator_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "circle_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "flavor_text1",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "flavor_text2",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "flavor_text3",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "flavor_text4",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "flavor_text5",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 12,
+  "name": "correction1_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "correction1_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "correction1_diff",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "correction2_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "correction2_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "correction2_diff",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "picture_characteristic1_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "picture_characteristic1_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "picture_characteristic1_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "picture_characteristic1_effect_value_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "picture_characteristic1_effect_turn",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "picture_characteristic1_effect_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "picture_characteristic2_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 25,
+  "name": "picture_characteristic2_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 26,
+  "name": "picture_characteristic2_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 27,
+  "name": "picture_characteristic2_effect_value_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "picture_characteristic2_effect_turn",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "picture_characteristic2_effect_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "picture_characteristic3_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 31,
+  "name": "picture_characteristic3_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 32,
+  "name": "picture_characteristic3_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 33,
+  "name": "picture_characteristic3_effect_value_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 34,
+  "name": "picture_characteristic3_effect_turn",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 35,
+  "name": "picture_characteristic3_effect_range",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 36,
+  "name": "picture_characteristic_text",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 37,
+  "name": "picture_characteristic_text_max",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 38,
+  "name": "recycle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 39,
+  "name": "is_settable_profile_setting",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 40,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ }
+]

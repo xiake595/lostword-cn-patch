@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "role1",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "role2",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "role3",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "role4",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "role5",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "role6",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "role7",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "role8",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "characteristic_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "characteristic_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "characteristic_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "characteristic_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "characteristic_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "characteristic_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "characteristic_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "characteristic_icon_filename",
+  "type": "string",
+  "is_text": true
+ }
+]

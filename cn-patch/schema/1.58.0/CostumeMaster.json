@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "stage",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "file_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "name",
+  "type": "string",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "album_visible",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

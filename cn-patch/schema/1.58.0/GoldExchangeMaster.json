@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "gold_exchange_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "discount_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "consume_gold",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

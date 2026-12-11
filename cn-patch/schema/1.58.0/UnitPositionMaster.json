@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "place",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "x",
+  "type": "float",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "y",
+  "type": "float",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "center_x",
+  "type": "float",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "center_y",
+  "type": "float",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "scale",
+  "type": "float",
+  "is_text": false
+ }
+]

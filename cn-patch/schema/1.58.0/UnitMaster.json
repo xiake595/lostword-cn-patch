@@ -1,0 +1,248 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "name_kana",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "alias_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "short_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "person_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "album_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "role",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "exp_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "symbol_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "symbol_title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "symbol_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 12,
+  "name": "life_point",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "yang_attack",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "yang_defense",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "yin_attack",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "yin_defense",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "speed",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "shot1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "shot2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "spellcard1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "spellcard2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "spellcard3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "spellcard4_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "spellcard5_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 25,
+  "name": "skill1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 26,
+  "name": "skill2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 27,
+  "name": "skill3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "resist_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "characteristic_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "ability_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 31,
+  "name": "recycle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 32,
+  "name": "default_costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 33,
+  "name": "drop_text",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 34,
+  "name": "limitbreak_item_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 35,
+  "name": "spellcard_bgm_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 36,
+  "name": "name_sub",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 37,
+  "name": "name_kana_sub",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 38,
+  "name": "short_name_sub",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 39,
+  "name": "is_afk_settable",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 40,
+  "name": "destiny_value_up_item_id",
+  "type": "int",
+  "is_text": false
+ }
+]

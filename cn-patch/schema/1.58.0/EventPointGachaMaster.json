@@ -1,0 +1,44 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "event_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "step_number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "consume_point",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "target_reward_drop_group",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "drop_group",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "total_drop_value",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "complete1_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "complete2_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "complete3_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "complete1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "complete2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "complete3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "is_hidden_condition",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "is_hidden_unacquired",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "phonetic",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 12,
+  "name": "category",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "icon_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "rarity",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "complete_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 17,
+  "name": "image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 18,
+  "name": "target_id",
+  "type": "int",
+  "is_text": false
+ }
+]

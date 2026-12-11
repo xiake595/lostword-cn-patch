@@ -1,0 +1,20 @@
+[
+ {
+  "index": 0,
+  "name": "key",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 1,
+  "name": "value",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ }
+]

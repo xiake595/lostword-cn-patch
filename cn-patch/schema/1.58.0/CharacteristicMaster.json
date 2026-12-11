@@ -1,0 +1,188 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "characteristic1_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "characteristic1_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "characteristic1_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "characteristic1_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "characteristic1_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "characteristic1_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "characteristic1_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "characteristic1_icon_filename",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "characteristic2_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "characteristic2_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "characteristic2_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "characteristic2_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "characteristic2_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "characteristic2_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "characteristic2_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "characteristic2_icon_filename",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 17,
+  "name": "characteristic3_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 18,
+  "name": "characteristic3_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 19,
+  "name": "characteristic3_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "characteristic3_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "characteristic3_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "characteristic3_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "characteristic3_effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "characteristic3_icon_filename",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 25,
+  "name": "trust_characteristic_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 26,
+  "name": "trust_characteristic_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 27,
+  "name": "trust_characteristic_rear_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "trust_characteristic_rear_effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "trust_characteristic_avent_effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "trust_characteristic_avent_effect_subtype",
+  "type": "int",
+  "is_text": false
+ }
+]

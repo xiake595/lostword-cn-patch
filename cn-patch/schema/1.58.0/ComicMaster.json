@@ -1,0 +1,62 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "title_kana",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "author_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "author_name_kana",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "summary",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "thumbnail_file_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "comic_file_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "max_page_num",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "release_date",
+  "type": "string",
+  "is_text": true
+ }
+]

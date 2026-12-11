@@ -1,0 +1,44 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "raid_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "effect_start_at",
+  "type": "string",
+  "is_text": true
+ }
+]

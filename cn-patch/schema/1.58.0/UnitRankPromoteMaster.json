@@ -1,0 +1,128 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "rank",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "slot1_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "slot1_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "slot1_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "slot2_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "slot2_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "slot2_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "slot3_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "slot3_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "slot3_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "slot4_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "slot4_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "slot4_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "slot5_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "slot5_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "slot5_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "slot6_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "slot6_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "slot6_object_value",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "sub_title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "comic_filepath",
+  "type": "string",
+  "is_text": true
+ }
+]

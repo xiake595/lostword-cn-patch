@@ -1,0 +1,98 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "summary",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "event_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "param",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 6,
+  "name": "point_exchange_end_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "event_effect_group",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "event_button_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "exchange_button_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "exchange_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "point_image_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "point_description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 13,
+  "name": "priority",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "costume_effect_list",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 15,
+  "name": "exchange_tab_priority",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "reset_interval",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "arena_point_exchange_group_ids",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

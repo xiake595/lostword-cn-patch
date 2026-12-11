@@ -1,0 +1,80 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "interrupt_skill_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "interrupt_skill_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "gauge2_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "gauge2_multiple_spirits_weekly_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "gauge2_series_battle_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "gauge2_skill_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "gauge2_skill_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "gauge3_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "gauge3_multiple_spirits_weekly_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "gauge3_series_battle_enemy_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "gauge3_skill_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "gauge3_skill_level",
+  "type": "int",
+  "is_text": false
+ }
+]

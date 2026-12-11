@@ -1,0 +1,38 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "reward_set_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "normal_reward_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "premium_reward_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "premium_reward_group_id_2",
+  "type": "int",
+  "is_text": false
+ }
+]

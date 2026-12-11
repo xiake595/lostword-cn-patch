@@ -190,12 +190,21 @@ TM 格式约定（所有 TM 任务共用）：
 - 验收：schema 列数与解密结果的列数 215/215 一致；`is_text` 抽检 20 张表，由 Gemini 复核。
 - 注意：Il2CppDumper 的输出不入库，只提交 schema JSON。
 
+✅ **DS 落地（2026-12-10）**
+- 产物：`cn-patch/schema/1.58.0/*.json`（215 张）、`cn-patch/schema/generate.py`、`cn-patch/schema/REPORT-master-schema.md`。
+- 结果：215/215 张表在 `dump.cs` 找到行类型；列数不一致 0；空表 11 张（无法用数据校验列序，靠全量解密通过验证）；`is_text` 按 `[Key]` 名 + 类型语义判定。
+- 未做：Ghidra 中确认旋转参数来源（215 张表全部解密成功已构成经验证据，留维护者复核）。
+
 #### T1.2 主表 TM：从 v1.5.2 反抽（Claude 写工具，DS 运行）
 - 依赖：T0.2；有 T1.1 更好。
 - 输入：基线主表、v1.5.2 的 79 张汉化主表。
 - 输出：`tm/master/<Table>.tsv`（`source=v152`），以及统计报告（每张表已译 / 未译 / 新增 / 可疑的格数）。
 - 验收：把 TM 回写到官方行上，应能**复现 v1.5.2 所有已译格**（差异为 0，或逐条列出原因）。
 - 注意：v1.5 当时的官方英文可能和现在不同。用"数字 / 占位符 / 换行数不一致"做启发式检查，标成 `suspect`。
+
+✅ **DS 落地（2026-12-10）**
+- 产物：`repository/tm/master/*.tsv`（79 张，799,524 格）。数值：translated 196,608 / new 81,837 / suspect 222。
+- 验收：`cn-patch/tools/tm/verify_master_tm.py` 回写官方行后逐格比对 → `{"checked":793210,"diff":0}`。TM 值必须经 `tmlib.esc()` 转义（真实 `\n`/`\t` 会破坏 TSV，首版即栽在此）。
 
 #### T1.3 UI 文本 TM：从 v1.5.2 反抽（Claude 写工具，DS 运行）
 - 输入：基线 `UnityCache/Shared`、汉化包 `bundles/` 里的 431 个 UI 包。用 UnityPy 1.25.4（本机已安装）。
@@ -205,11 +214,23 @@ TM 格式约定（所有 TM 任务共用）：
 - 验收：429 个同键包全部处理，无失败；`overrides.tsv` 覆盖字体包。
 - 注意：AssetBundle 名要从 bundle 内的 `AssetBundle` 对象（`m_Name` / `m_Container`）里取。
 
+✅ **DS 落地（2026-12-10）**
+- 产物：`repository/tm/ui/*.tsv`（83 张，7,507 行）、`tm/assets/overrides.tsv`（11,630 条）、`tm/reports/ui-tm-report.md`、`cn-patch/tools/tm/ui_extract.py`。
+- 结果：431 个 UI/资源包（702 剧情剔除 271）全部配对成功、失败 0；status：translated 3,156 / untranslated 4,238 / new 94 / suspect 19；`new` 经复核是官方侧该字段为空串，非对象缺失。
+- 字体：Font 5 个，2 个被汉化覆盖（`assets/east/fonts/dftfleishostdn-w7.otf`、`bo-folkpro-bold.otf`，同为方正粗雅宋_GBK，10,517,788 B，CJK 20,902 字形，测试字缺字 0），3 个 LiberationSans 未替换且无 CJK。
+- 验收对应：429 同键包全处理（实际 431，差异只因剧情/UI 判定口径）；`ui_extract.py --sample` 5 包预验 + 全量两次输出 SHA-256 相同（幂等）。
+
 #### T1.4 剧情 TM：从 v1.5.2 反抽（DS，Claude 审配对逻辑）
 - 依赖：T0.5。
 - 做法：按 `KNO-000012` 的方式，用 `ComicScript.m_odrlist` 的文本行 ordinal 配对官方包和汉化包，抽取 `m_text/m_strfst/m_strsnd/m_strbtn/m_name`。
 - 验收：271 个剧情包全部抽取；配对行数一致率 100%（不一致的列清单）；抽 3 章让 Gemini 对照实机截图。
 - 注意：一个 bundle 里可能有多个 episode，要按 asset 分别处理；不能用"行数相等"当作配对正确的证据。
+
+✅ **DS 落地（2026-12-10）**
+- 产物：`repository/tm/story/*.tsv`（271 包，282,962 行，66.3MB）、`tm/reports/story-tm-report.md`、`cn-patch/tools/tm/{story_extract,scan_bundles}.py`。
+- 结果：判据从路径改为 `m_odrlist`，全量 702 包中 271 个剧情包；3,083 个 ComicScript asset，官方/汉化行数一致率 100.00%，失败 0；status：translated 201,709 / untranslated 74,005 / suspect 2,252 / skip 4,996。
+- 已知问题：汉化包 `m_strbtn` 按钮译文内容互相置换（如 “O-OK!” ↔ 密室台词），对象与 ordinal 结构一致，故仍按 ordinal 配对，报告第 5 节注明。
+- 验收对应：271/271 全部生成；3 章抽检的“人名/术语”自动核对通过（33 对全命中），Gemini 对照实机截图待维护者。
 
 #### T1.5 术语表（DS 起草，Gemini 复核，维护者拍板）
 - 输入：
@@ -223,6 +244,12 @@ TM 格式约定（所有 TM 任务共用）：
   - 同一英文对应多个中文的冲突清单清零，或逐条由维护者裁定；
   - 知识库里点名的脏数据（如 `BOUZU,HESHANG`）没有进表。
 
+✅ **DS 落地（2026-12-10）**
+- 产物：`repository/tm/glossary.tsv`（1,944 条：角色 1,926 / 术语 12 / 地名 6）、`tm/reports/glossary-report.md`、`cn-patch/tools/tm/glossary.py`。
+- 覆盖：`UnitMaster` 797 行 → covered 734 + filled 63 = **797/797 全部有中文名，missing 0**；冲突 36 条（同一英文多中文）逐条列报告待维护者裁定。
+- 脏数据：`BOUZU`/`HESHANG`/`通臂拳` 等假名或明显脏条目被丢弃；剧情角色名用 `story m_name` 补（如 `Ubame→宇羽女`）。
+- 手工补 1 条：`Marisa & Yukkuri Marisa → 魔理沙＆油库里魔理沙`（源 `UnitMaster:5005` 同类组合名）。
+
 #### T1.6 国服对齐，重建 `en-zh` 主词典（维护者取数据，DS 跑对齐，Claude 审）
 - 背景：原作者 18.3 万格译文的主要来源就是这一步（`KNO-000004`），但产物 `en-zh.jsonl` 已经丢失。重新跑一遍，能拿到**带官方来源**的 TM，以后国际服新增的行只要国服也有，就不需要机翻。
 - 输入：
@@ -233,6 +260,12 @@ TM 格式约定（所有 TM 任务共用）：
 - 输出：`tm/cn_inherit/`，以及与 T1.2 的差异报告：两边都有中文但译法不同的格，要标出来。
 - 验收：主表对齐条数与知识库口径同量级（约 10.5 万条唯一英→中，约 18.3 万格）。
 - 依赖决策 D3（能否获取国服客户端）。
+
+✅ **DS 落地（2026-12-10）**
+- 输入：国服客户端实际用维护者给的 `D:\Tools\国服\com.gg.touhoulw_6.6.0.apk`（1.8GB，2024-11-20），包名 `com.gg.touhoulw`。
+- 产物：`repository/tm/cn_inherit/<Table>.tsv`（188 张）、`tm/reports/cn-align-report.md`、`cn-patch/tools/tm/cn_align.py`。
+- 结果：`rows 587,039 / translated 230,349 / suspect 36,365 / conflicts 19,643 / skipped 25 / errors 0`；国服 215 张表对齐 188 张，其余 27 张国服版本较旧或表名不同，已列报告。
+- 注意：conflicts 是“两边都有中文但译法不同”，不是错误；逐条在报告里，合并时按优先级裁决。
 
 ### M2 生成流水线
 

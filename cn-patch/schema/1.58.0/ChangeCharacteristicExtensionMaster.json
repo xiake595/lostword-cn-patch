@@ -1,0 +1,92 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "characteristic_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "condition_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "turn",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "slot",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "direction",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "effect_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "effect_subtype",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "effect_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "target_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "icon_filename",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 14,
+  "name": "hidden_boost_bonus",
+  "type": "int",
+  "is_text": false
+ }
+]

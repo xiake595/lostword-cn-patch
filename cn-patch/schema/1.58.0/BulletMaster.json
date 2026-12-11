@@ -1,0 +1,128 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "description",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "element",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "category",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "power",
+  "type": "float",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "hit",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "critical",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "bullet1_addon_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "bullet1_addon_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "bullet2_addon_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "bullet2_addon_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "bullet3_addon_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "bullet3_addon_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "bullet1_extraeffect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "bullet1_extraeffect_success_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "bullet2_extraeffect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "bullet2_extraeffect_success_rate",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "bullet3_extraeffect_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "bullet3_extraeffect_success_rate",
+  "type": "int",
+  "is_text": false
+ }
+]

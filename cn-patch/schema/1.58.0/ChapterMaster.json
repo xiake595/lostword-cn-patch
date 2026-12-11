@@ -1,0 +1,80 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "unit_speech_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "extra_costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "extra_unit_speech_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "open_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "event_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "event_point_ids",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 12,
+  "name": "is_auto_replay",
+  "type": "int",
+  "is_text": false
+ }
+]

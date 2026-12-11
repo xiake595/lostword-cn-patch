@@ -1,0 +1,50 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "level_limitbreak",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "level_lower_limit",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "consume_same_unit_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "consume_gold",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "level_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "use_spellcard_count_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "growth_rate",
+  "type": "float",
+  "is_text": false
+ }
+]

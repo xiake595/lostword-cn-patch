@@ -1,0 +1,110 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "gacha_button_id1",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "gacha_button_id2",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "gacha_button_id3",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "gacha_button_id4",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "banner_image",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "drop_category_group_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "gacha_point_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "mail_display_name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 12,
+  "name": "gacha_rate_hidden",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "gacha_point_hidden",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 15,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 16,
+  "name": "picture_decide",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "is_beginner_only",
+  "type": "int",
+  "is_text": false
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "recommended_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "battle1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "battle2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "battle3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "battle4_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "battle5_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "first_clear_reward1_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "first_clear_reward1_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "first_clear_reward1_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "first_clear_reward2_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "first_clear_reward2_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "first_clear_reward2_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "first_clear_reward3_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "first_clear_reward3_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "first_clear_reward3_object_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "first_clear_reward4_object_type",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "first_clear_reward4_object_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "first_clear_reward4_object_value",
+  "type": "int",
+  "is_text": false
+ }
+]

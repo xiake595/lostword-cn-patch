@@ -1,0 +1,68 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 2,
+  "name": "info",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "jacket_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 4,
+  "name": "bgm_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 5,
+  "name": "preview_start_time",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "preview_play_time",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "normal_score_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "hard_score_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 9,
+  "name": "lunatic_score_path",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "display_order",
+  "type": "int",
+  "is_text": false
+ }
+]

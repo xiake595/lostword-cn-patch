@@ -1,0 +1,86 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "raid_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "add_gauge_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 3,
+  "name": "base_gauge_value",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "limit_round_number",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "boss_battle_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "boss_title",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 7,
+  "name": "boss_subtitle",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 8,
+  "name": "required_ticket_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "boss_start_time",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 10,
+  "name": "boss_end_time",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 11,
+  "name": "costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "start_at",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 13,
+  "name": "end_at",
+  "type": "string",
+  "is_text": true
+ }
+]

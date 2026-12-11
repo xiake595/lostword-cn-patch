@@ -1,0 +1,428 @@
+[
+ {
+  "index": 0,
+  "name": "id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 1,
+  "name": "unit_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 2,
+  "name": "name",
+  "type": "string",
+  "is_text": true
+ },
+ {
+  "index": 3,
+  "name": "life_point_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 4,
+  "name": "yang_attack_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 5,
+  "name": "yang_defence_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 6,
+  "name": "yin_attack_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 7,
+  "name": "yin_defence_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 8,
+  "name": "speed_min",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 9,
+  "name": "life_point_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 10,
+  "name": "yang_attack_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 11,
+  "name": "yang_defence_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 12,
+  "name": "yin_attack_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 13,
+  "name": "yin_defence_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 14,
+  "name": "speed_max",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 15,
+  "name": "shot1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 16,
+  "name": "shot1_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 17,
+  "name": "shot1_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 18,
+  "name": "shot2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 19,
+  "name": "shot2_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 20,
+  "name": "shot2_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 21,
+  "name": "spellcard1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 22,
+  "name": "spellcard1_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 23,
+  "name": "spellcard1_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 24,
+  "name": "spellcard2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 25,
+  "name": "spellcard2_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 26,
+  "name": "spellcard2_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 27,
+  "name": "spellcard3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 28,
+  "name": "spellcard3_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 29,
+  "name": "spellcard3_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 30,
+  "name": "spellcard4_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 31,
+  "name": "spellcard4_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 32,
+  "name": "spellcard4_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 33,
+  "name": "spellcard5_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 34,
+  "name": "spellcard5_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 35,
+  "name": "spellcard5_boost_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 36,
+  "name": "skill1_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 37,
+  "name": "skill1_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 38,
+  "name": "skill2_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 39,
+  "name": "skill2_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 40,
+  "name": "skill3_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 41,
+  "name": "skill3_level",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 42,
+  "name": "costume_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 43,
+  "name": "special_action_gauge_limit",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 44,
+  "name": "barrier_count",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 45,
+  "name": "normal_action_shot1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 46,
+  "name": "normal_action_shot2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 47,
+  "name": "condition_action_over50_skill1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 48,
+  "name": "condition_action_over50_skill2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 49,
+  "name": "condition_action_over50_skill3_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 50,
+  "name": "condition_action_over50_normal_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 51,
+  "name": "condition_action_over25_skill1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 52,
+  "name": "condition_action_over25_skill2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 53,
+  "name": "condition_action_over25_skill3_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 54,
+  "name": "condition_action_over25_normal_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 55,
+  "name": "condition_action_over10_skill1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 56,
+  "name": "condition_action_over10_skill2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 57,
+  "name": "condition_action_over10_skill3_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 58,
+  "name": "condition_action_over10_normal_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 59,
+  "name": "condition_action_lessthan10_skill1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 60,
+  "name": "condition_action_lessthan10_skill2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 61,
+  "name": "condition_action_lessthan10_skill3_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 62,
+  "name": "condition_action_lessthan10_normal_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 63,
+  "name": "special_action_spellcard1_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 64,
+  "name": "special_action_spellcard2_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 65,
+  "name": "special_action_spellcard3_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 66,
+  "name": "special_action_spellcard4_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 67,
+  "name": "special_action_spellcard5_weight",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 68,
+  "name": "enemy_boss_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 69,
+  "name": "resist_id",
+  "type": "int",
+  "is_text": false
+ },
+ {
+  "index": 70,
+  "name": "exclusive_ability_id",
+  "type": "int",
+  "is_text": false
+ }
+]
