@@ -18,6 +18,7 @@ HEX = r"[0-9a-f]{32}"
 MASTER = re.compile(rf"master/{HEX}")
 BUNDLE = re.compile(rf"bundles/{HEX}/{HEX}/__data")
 DIGEST = re.compile(r"[0-9a-f]{64}")
+DIGEST_MD5 = re.compile(r"[0-9a-f]{32}")
 VERSION_LABEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+\-]{0,62}")
 METADATA_TAG = "lostword-cn-diff-v1"
 CHUNK_SIZE = 1024 * 1024
@@ -141,15 +142,24 @@ def inspect_archive(archive):
     if not payload:
         raise ValueError("ZIP has no installable game resources")
     installed = {name: item for name, item in members.items() if not name.endswith("/__info")}
+    shipped_masters = {name[len(PREFIX) + len("master/"):] for name in payload if name.startswith(PREFIX + "master/")}
     stats = {
         "entries": len(members),
         "installed_entries": len(installed),
+        "masters": len(shipped_masters),
+        "bundles": len(payload) - len(shipped_masters),
         "payload_bytes": sum(item.file_size for name, item in installed.items() if name != VERSION),
     }
     if archive.comment.startswith(METADATA_TAG.encode() + b"\n"):
         meta = json.loads(archive.comment.split(b"\n", 1)[1])
         stats["game"] = game_id(meta["game"]["version"], meta["game"]["version_code"])
         stats["cn_version"] = version_label(meta["cn_version"])
+        if "master_base" in meta:  # T2.6/T2.7: official md5 each shipped master was built on
+            base = meta["master_base"]
+            if (not isinstance(base, dict) or set(base) != shipped_masters
+                    or any(not isinstance(v, str) or not DIGEST_MD5.fullmatch(v) for v in base.values())):
+                raise ValueError("diff ZIP master_base does not match the shipped master tables")
+            stats["master_base"] = base
         if (VERSION not in members or members[VERSION].file_size > 128
                 or archive.read(VERSION).decode("utf-8").strip() != stats["cn_version"]
                 or len(payload) + 1 != len(members)):

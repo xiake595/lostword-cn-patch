@@ -1,4 +1,4 @@
-# build-cn.ps1 -- build the integrated Touhou LostWord APK
+﻿# build-cn.ps1 -- build the integrated Touhou LostWord APK
 #
 # Content of the ONE apk:
 #   * FPS unlock overlay          (src\tlw\fps, ContentProvider boot)
@@ -46,6 +46,7 @@ param(
     [string]$KeyStore     = "tlw-release.jks",
     [string]$KeyAlias     = "tlw",
     [string]$R8Jar        = "r8.jar",
+    [switch]$AllowUnsafePack,
     [switch]$KeepIntermediate
 )
 
@@ -202,6 +203,23 @@ $statsFile = "build\tlw_cn.stats"
 $statsText = "$($pack.entries) $($pack.installed_entries) $($pack.payload_bytes)`n"
 [System.IO.File]::WriteAllText((Join-Path $root $statsFile), $statsText,
     (New-Object System.Text.UTF8Encoding($false)))
+# T2.6 热更新防护：每张主表生成时依据的官方 md5。缺失或不完整时默认拒绝出包，避免打出无防护 APK 覆盖热更新。
+$baseFile = "build\tlw_cn.base"
+$baseLines = @()
+if ($pack.master_base) {
+    foreach ($prop in $pack.master_base.PSObject.Properties) { $baseLines += "$($prop.Name)`t$($prop.Value)" }
+}
+$masterCount = if ($pack.masters) { [int]$pack.masters } else { 0 }
+if ($masterCount -gt 0 -and $baseLines.Count -lt $masterCount) {
+    $msg = "CN data zip has $masterCount master table(s) but master_base only covers $($baseLines.Count) (T2.6 MasterGuard would be disabled!). Rebuild with build_pack.py --hot, or pass -AllowUnsafePack for legacy packs."
+    if (-not $AllowUnsafePack) {
+        throw $msg
+    }
+    Write-Host "      WARNING: $msg" -ForegroundColor DarkYellow
+}
+[System.IO.File]::WriteAllText((Join-Path $root $baseFile), (($baseLines | Sort-Object) -join "`n") + "`n",
+    (New-Object System.Text.UTF8Encoding($false)))
+Write-Host "      master base: $($baseLines.Count)/$masterCount table(s) -> assets/tlw_cn.base"
 Write-Host "      CN version: $CnVersion -> assets/tlw_cn.version"
 Write-Host "      game ver  : $GameVersion -> assets/tlw_cn.game"
 
@@ -281,6 +299,7 @@ $repackArgs = @($BaseApk, $SplitApk, $manifestForRepack,
                 "-asset", "assets/tlw_cn.version=$verFile",
                 "-asset", "assets/tlw_cn.game=$gameFile",
                 "-asset", "assets/tlw_cn.stats=$statsFile",
+                "-asset", "assets/tlw_cn.base=$baseFile",
                 "-asset", "assets/tlw_cn_legacy.txt=$LegacyList")
 if ($arscForRepack) { $repackArgs += @("-arsc", $arscForRepack) }
 Py "tools\repack.py" @repackArgs

@@ -33,13 +33,14 @@ ACCEPT = {
     "cn_inherit": {"translated"},
     # "new": UI fields the official bundle leaves empty but v1.5.2 filled (94 cells)
     "v152": {"translated", "suspect", "new"},
+    "mt": {"translated"},
 }
 
 # CJK ideographs + kana.  Fullwidth punctuation alone ("？？？") does not count.
 _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 NEEDS_CJK = {"cn_inherit"}
 
-DEFAULT_ORDER = ("manual", "cn_inherit", "v152")  # MAINTENANCE-PLAN: manual > cn_inherit > v152 > mt
+DEFAULT_ORDER = ("manual", "cn_inherit", "v152", "mt")  # MAINTENANCE-PLAN: manual > cn_inherit > v152 > mt
 REGRESSION_ORDER = ("v152",)                       # T2.5: reproduce v1.5.2
 
 
@@ -58,6 +59,15 @@ def baseline_dir() -> Path:
         return config.baseline()
     except Exception:  # noqa: BLE001
         return REPO.parent / "work" / "baseline-1.58.0"
+
+
+def cn_client_dir() -> Path:
+    """国服客户端解包目录（T4.1 角色名、T1.6 原文的来源）。"""
+    import os  # noqa: PLC0415
+    env = os.environ.get("TLW_CN_CLIENT")
+    if env:
+        return Path(env)
+    return work_dir() / "cn-client"
 
 
 @dataclass
@@ -90,13 +100,15 @@ def finalize(en: str, cn: str | None, apply_rulings: bool = True) -> str | None:
 
 
 def layer_files(tm_root: Path, source: str, kind: str) -> list[Path]:
-    """kind: 'master', 'ui' or 'story'.  manual/<kind>/*.tsv, v152 -> tm/<kind>, cn_inherit -> tm/cn_inherit."""
+    """kind: 'master', 'ui' or 'story'.  manual/<kind>, mt/<kind>, v152 -> tm/<kind>, cn_inherit -> tm/cn_inherit."""
     if source == "manual":
         d = tm_root / "manual" / kind
     elif source == "cn_inherit":
         d = tm_root / "cn_inherit" if kind == "master" else None
     elif source == "v152":
         d = tm_root / kind
+    elif source == "mt":
+        d = tm_root / "mt" / kind
     else:
         raise ValueError(f"unknown TM source: {source}")
     return sorted(d.glob("*.tsv")) if d and d.is_dir() else []

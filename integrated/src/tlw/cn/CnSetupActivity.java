@@ -139,6 +139,10 @@ public class CnSetupActivity extends Activity {
     /** 构建时写入的「适配游戏版本」（build-cn.ps1 的 -GameVersion）。版本不符时拒绝解包，避免黑屏。 */
     private static final String ASSET_GAME = "tlw_cn.game";
     private static final String ASSET_STATS = "tlw_cn.stats";
+    /** T2.6：每张主表生成时依据的官方 md5（build-cn.ps1 从数据包元数据 master_base 生成）。 */
+    private static final String ASSET_BASE = "tlw_cn.base";
+    /** 本次因服务器已热更新而保留官方版本、没有写入的主表（每次安装重写，没有则删除）。 */
+    private static final String SKIPPED_MASTER = "skipped_master.txt";
 
     /** 旧版安装器写过、v1.5 已不再包含的主表清单（每行 name&lt;TAB&gt;size，只删大小仍与旧版一致的文件）。 */
     private static final String ASSET_LEGACY = "tlw_cn_legacy.txt";
@@ -182,6 +186,7 @@ public class CnSetupActivity extends Activity {
     private static volatile long sStartElapsed;
     private static volatile long sElapsedMs;
     private static volatile String sInstalledVersion;
+    private static volatile int sSkippedMasters;
 
     private Handler ui;
     private LinearLayout root;
@@ -585,6 +590,23 @@ public class CnSetupActivity extends Activity {
         return new String(out.toByteArray(), "UTF-8");
     }
 
+    /** 读文本文件（最多 maxBytes），不存在/读失败返回 null。 */
+    private static String readFileText(File f, int maxBytes) {
+        if (f == null || !f.isFile()) {
+            return null;
+        }
+        InputStream in = null;
+        try {
+            in = new FileInputStream(f);
+            return readTextEntry(in, maxBytes);
+        } catch (Throwable t) {
+            Log.w(TAG, "read " + f + " failed: " + t);
+            return null;
+        } finally {
+            closeQuietly(in);
+        }
+    }
+
     /** 读小文本文件（marker），不存在/读失败返回 null；内容 trim。 */
     private static String readSmallText(File f) {
         if (f == null || !f.isFile()) {
@@ -676,6 +698,7 @@ public class CnSetupActivity extends Activity {
             sRunning = true;
             sSucceeded = false;
             sFailed = false;
+            sSkippedMasters = 0;
             sErrorMessage = null;
             sEntryCount = 0;
             sByteCount = 0;
@@ -725,6 +748,14 @@ public class CnSetupActivity extends Activity {
             ensureDir(cacheDir);
             ensureDir(bundleRoot);
             diag("targets: cache=" + cacheDir + " bundleRoot=" + bundleRoot);
+            // T2.6：写任何文件之前先读两份清单（游戏的主表清单会被本次安装之外的下载改写，必须在这里定格）
+            final Map<String, String> baseMap = MasterGuard.parseBase(readAssetText(ASSET_BASE, 1 << 20));
+            final Map<String, String> deviceCatalog =
+                    MasterGuard.parseCatalog(readFileText(new File(cacheDir, MasterGuard.CATALOG_NAME), 32 << 20));
+            final MasterGuard guard = new MasterGuard(baseMap, deviceCatalog);
+            diag("hot-update guard: " + (guard.active() ? "active" : "inactive")
+                    + " base=" + baseMap.size() + " deviceCatalog=" + deviceCatalog.size());
+            final List<String> skippedMasters = new ArrayList<String>();
 
             InputStream raw = null;
             ZipInputStream zin = null;
@@ -769,8 +800,19 @@ public class CnSetupActivity extends Activity {
                             // 参考实现（v1.0 apply.sh 的 `cp master/* $CACHE/` 与 LwLocal v1.3 的 unzip()）都是：
                             // master/ 下任何「不带 / 的条目」原样写进 filesDir/cache/ —— 包括补丁自带的
                             // manifest.json（补丁构建报告，非游戏数据）。v1.5 是 79 张表（含任务与商店；UnitMaster 不包含）。
+                            final String keepOfficial = isSafeSegment(rest) ? guard.skipReason(rest) : null;
                             if (!isSafeSegment(rest)) {
                                 Log.w(TAG, "skip unsafe master entry: " + name);
+                            } else if (keepOfficial != null) {
+                                // 游戏手里的官方表比数据包生成时用的新（或不同）：不覆盖，保留官方表。
+                                // 仍计入条目/字节统计（与 tlw_cn.stats 对得上）；不加入 nowMaster，
+                                // 这样如果设备上残留的是上个旧包写过的同名旧汉化表（字节数匹配旧 installed.list），
+                                // 下方 pruneStaleMaster 会自动清掉它让游戏重下新版官方表；而真正的官方表字节数不同，不会被删。
+                                long n = skipEntry(zin, buffer);
+                                bytes += n;
+                                entries++;
+                                skippedMasters.add(rest);
+                                diag("keep official master " + rest + ": " + keepOfficial);
                             } else {
                                 long n = copyEntry(zin, new File(cacheDir, rest), buffer, bytes);
                                 bytes += n;
@@ -886,6 +928,13 @@ public class CnSetupActivity extends Activity {
             }
             writeMasterList(new File(cnDir, LIST_MASTER), nowMaster, nowMasterSizes);
             writeNameList(new File(cnDir, LIST_BUNDLE), nowBundles);
+            final File skippedFile = new File(cnDir, SKIPPED_MASTER);
+            if (skippedMasters.isEmpty()) {
+                deleteIfFile(skippedFile);
+            } else {
+                writeNameList(skippedFile, new HashSet<String>(skippedMasters));
+            }
+            sSkippedMasters = skippedMasters.size();
 
             writeMarkerAtomic(marker, version);
             sInstalledVersion = version;
@@ -894,7 +943,8 @@ public class CnSetupActivity extends Activity {
             sElapsedMs = SystemClock.elapsedRealtime() - sStartElapsed;
             diag("extract done: entries=" + entries + " seen=" + seen + " master=" + masterFiles
                     + " bundles=" + bundleFiles + " cacheInfo=" + cacheInfoFiles
-                    + " packagedInfo=" + packagedInfo + " prunedLegacy=" + prunedLegacy
+                    + " packagedInfo=" + packagedInfo + " skippedMaster=" + skippedMasters.size()
+                    + " prunedLegacy=" + prunedLegacy
                     + " prunedMaster=" + prunedMaster
                     + " prunedBundles=" + prunedBundles + " bytes=" + bytes
                     + " elapsedMs=" + sElapsedMs + " version=" + version);
@@ -944,10 +994,13 @@ public class CnSetupActivity extends Activity {
      * <p>ZipInputStream 必须把当前条目的数据流读完才能走到下一个条目，
      * 所以不能直接 continue，得把字节读掉丢掉。</p>
      */
-    private static void skipEntry(ZipInputStream zin, byte[] buffer) throws IOException {
-        while (zin.read(buffer) != -1) {
-            // discard
+    private static long skipEntry(ZipInputStream zin, byte[] buffer) throws IOException {
+        long n = 0L;
+        int r;
+        while ((r = zin.read(buffer)) != -1) {
+            n += r;  // discard
         }
+        return n;
     }
 
     // ---------------------------------------------------------------------
@@ -1511,6 +1564,10 @@ public class CnSetupActivity extends Activity {
                     sEntryCount, formatSize(sByteCount), formatDuration(sElapsedMs)));
             StringBuilder hint = new StringBuilder();
             hint.append("资源版本：").append(sInstalledVersion == null ? "未知" : sInstalledVersion);
+            if (sSkippedMasters > 0) {
+                hint.append("\n服务器数据比汉化包新：").append(sSkippedMasters)
+                        .append(" 张数据表保留官方版本（暂显示英文），等待新汉化包。");
+            }
             if (noAutolaunch) {
                 hint.append("\n调试钩子 no_autolaunch 生效：本次未自动启动游戏。");
             } else {
