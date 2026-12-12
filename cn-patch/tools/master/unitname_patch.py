@@ -79,7 +79,12 @@ MANUAL = {
     16002: ('雾雨魔理沙', '星雨之夜的魔法使（多元宇宙轨迹1-4）', '魔理沙'),
     17015: ('铃仙·优昙华院·因幡', '都城治安队长（多元宇宙轨迹1-1）', '铃仙'),
     17037: ('东风谷早苗', '人神合一的假期', '早苗'),
-    19004: ('芙兰朵露·斯卡雷特', '灾难性的囚禁少女', '芙兰朵露'),
+    19004: ('芙兰朵露·斯卡蕾特', '灾难性的囚禁少女', '芙兰朵露'),
+    # 2026-12-11 热更新新增 4 行
+    3919: ('玛艾露贝莉·赫恩', '解读教授之人', '玛艾露贝莉'),
+    5072: ('上白泽慧音', '_TEST', '慧音'),
+    5084: ('风见幽香', '_TEST', '幽香'),
+    8050: ('古明地觉', '地底的小女王（记忆碎片5）', '觉'),
 }
 
 # 国服行里仍是假名的少数行，手工修正 (name, alias, short)
@@ -114,23 +119,42 @@ def find(cache, table):
     raise SystemExit(f'找不到 {table} 于 {cache}')
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--cache-official')
-    ap.add_argument('--cache-cn')
-    ap.add_argument('--out')
-    ap.add_argument('--report')
-    ap.add_argument('--zip')
-    ap.add_argument('--version')
-    a = ap.parse_args()
+def _width(s: str) -> int:
+    """显示宽度：全角/假名/汉字算 2，ASCII 算 1。"""
+    return sum(2 if ord(ch) > 0x2E7F else 1 for ch in s)
 
-    off_path = find(a.cache_official, 'UnitMaster')
-    cn_path = find(a.cache_cn, 'UnitMaster')
+
+def roster_name(name: str, short: str) -> str:
+    """名册卡片用的名字。
+
+    卡片一行大约放得下 5 个全角字；带「·」的欧美名（蕾米莉亚·斯卡雷特）会被截成
+    「蕾米莉亚·…」，所以只保留点号前的名字。其余原样返回，保留官方全名。
+
+    带括号的名字（`(Another)`、`小小恶魔(日）小` 这类变体）一律不改：括号本身是区分
+    同名变体的信息，缩成 short_name 会让多行显示成同一个名字。没有点号的 6 字名
+    （比那名居天子、爱塔妮缇拉尔瓦）也不动 —— 用 short_name 兜底会把「油库里蕾米莉亚」
+    这类变体缩成「蕾米莉亚」，和本体重名，风险大于收益。
+    """
+    if '(' in name or '（' in name:
+        return name
+    if '·' in name:
+        head = name.split('·')[0].strip()
+        if head:
+            return head
+    return name
+
+
+def build(official_cache, cn_cache):
+    """生成 UnitMaster 新字节。返回 (bytes, edits, report)。"""
+    official_cache, cn_cache = Path(official_cache), Path(cn_cache)
+    off_path = find(official_cache, 'UnitMaster')
+    cn_path = find(cn_cache, 'UnitMaster')
     off = lwmaster.load_master(off_path.read_bytes(), name='UnitMaster')
     cn = lwmaster.load_master(cn_path.read_bytes(), name='UnitMaster')
     cn_rows = cn.rows()
 
     edits, stats = [], {'copied': 0, 'manual': 0, 'kana_fix': 0, 'untouched': 0}
+    renamed = []
     for rid, r in off.rows().items():
         base = [lwmaster.to_py(x) for x in r.items]
         if rid in KANA_FIX:
@@ -149,6 +173,12 @@ def main():
         else:
             stats['untouched'] += 1
             continue
+        if 1 in vals:
+            short = str(vals.get(4, ''))
+            show = roster_name(str(vals[1]), short)
+            if show != str(vals[1]):
+                renamed.append((rid, str(vals[1]), show))
+                vals[1] = show
         for c, new in vals.items():
             if str(base[c]) != str(new):
                 edits.append({'table': 'UnitMaster', 'row_id': rid, 'col': c, 'old': base[c], 'new': new})
@@ -167,44 +197,82 @@ def main():
             elif not re.search(r'[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]', v):
                 bad.append((rid, c, v))
 
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / 'UnitMaster.bytes').write_bytes(off.encrypt())
-    (out / 'edits.json').write_text(json.dumps(edits, ensure_ascii=False, indent=1), 'utf-8')
+    data = off.encrypt()
     report = {
         'official_rows': len(off.rows()),
         'cn_rows': len(cn_rows),
         'edits': len(edits),
         'stats': stats,
+        'renamed_short': renamed,
         'still_non_cjk': bad[:200],
         'still_non_cjk_count': len(bad),
         'rotation': off.rotation,
-        'bytes': len(off.encrypt()),
+        'bytes': len(data),
     }
-    Path(a.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf-8')
-    print(json.dumps({k: v for k, v in report.items() if k != 'still_non_cjk'}, ensure_ascii=False))
+    return data, edits, report
 
-    if a.zip:
-        import zipfile
-        zp = Path(a.zip)
+
+def _save(data, edits, report, out, report_path, zip_path=None, version=None, off_path=None):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'UnitMaster.bytes').write_bytes(data)
+    (out / 'edits.json').write_text(json.dumps(edits, ensure_ascii=False, indent=1), 'utf-8')
+    Path(report_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf-8')
+    print(json.dumps({k: v for k, v in report.items()
+                      if k not in ('still_non_cjk', 'renamed_short')}, ensure_ascii=False))
+    print('renamed for roster:', len(report['renamed_short']))
+
+    if zip_path and off_path is not None:
+        import hashlib, zipfile
+        zp = Path(zip_path)
         tmp = zp.with_suffix('.tmp')
+        off_md5 = hashlib.md5(Path(off_path).read_bytes()).hexdigest()
         with zipfile.ZipFile(zp) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+            # 必须保留原 ZIP 注释元数据并更新 master_base，避免破坏 T2.6 MasterGuard！
+            if zin.comment:
+                comment_txt = zin.comment.decode('utf-8', 'replace')
+                if '\n' in comment_txt:
+                    tag, raw_meta = comment_txt.split('\n', 1)
+                    try:
+                        meta = json.loads(raw_meta)
+                        if version:
+                            meta['cn_version'] = version
+                        mb = meta.setdefault('master_base', {})
+                        mb[Path(off_path).name] = off_md5
+                        zout.comment = (tag + '\n' + json.dumps(meta, sort_keys=True)).encode('utf-8')
+                    except Exception:
+                        zout.comment = zin.comment
+                else:
+                    zout.comment = zin.comment
             for item in zin.infolist():
-                data = zin.read(item.filename)
-                if item.filename == 'lwlocal/version.txt' and a.version:
-                    data = a.version.encode('utf-8') + b'\n'
-                elif item.filename == 'lwlocal/master/4c6c82a379efc3a6900021cb359ab194':
-                    data = (out / 'UnitMaster.bytes').read_bytes()
-                zout.writestr(item, data)
-            if 'lwlocal/master/4c6c82a379efc3a6900021cb359ab194' not in zin.namelist():
-                zout.writestr('lwlocal/master/4c6c82a379efc3a6900021cb359ab194',
-                              (out / 'UnitMaster.bytes').read_bytes())
+                item_data = zin.read(item.filename)
+                if item.filename == 'lwlocal/version.txt' and version:
+                    item_data = version.encode('utf-8') + b'\n'
+                elif item.filename == f'lwlocal/master/{Path(off_path).name}':
+                    item_data = data
+                zout.writestr(item, item_data)
+            if f'lwlocal/master/{Path(off_path).name}' not in zin.namelist():
+                zout.writestr(f'lwlocal/master/{Path(off_path).name}', data)
         tmp.replace(zp)
-        print('zip updated:', zp)
+        print('zip updated (metadata/master_base preserved):', zp)
 
-    if bad:
-        print('WARNING: still non-CJK cells', len(bad), bad[:10], file=sys.stderr)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cache-official')
+    ap.add_argument('--cache-cn')
+    ap.add_argument('--out')
+    ap.add_argument('--report')
+    ap.add_argument('--zip')
+    ap.add_argument('--version')
+    a = ap.parse_args()
+    data, edits, report = build(a.cache_official, a.cache_cn)
+    _save(data, edits, report, a.out, a.report, a.zip, a.version,
+          find(a.cache_official, 'UnitMaster'))
+    if report['still_non_cjk_count']:
+        print('WARNING: still non-CJK cells', report['still_non_cjk_count'],
+              report['still_non_cjk'][:10], file=sys.stderr)
 
 
 if __name__ == '__main__':
